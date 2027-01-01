@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Sivakumar – Mechanical Design Engineer Portfolio"/>
+  <title>Sivakumar Thirumurugan</title>
+  <!-- Favicon: S -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'>S</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <style>
+    :root{--black:#0a0a0a;--white:#f5f5f0;--grey-200:#c8c8c0;--grey-400:#888880;--grey-600:#444440;--grey-800:#1e1e1a;--font-display:'DM Serif Display',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--nav-h:68px;--ease-out:cubic-bezier(0.16,1,0.3,1);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    ::selection{background:var(--white);color:var(--black);}
+    img{max-width:100%;display:block;}
+    a{color:inherit;text-decoration:none;}
+    button{font-family:inherit;cursor:pointer;border:none;background:none;}
+    input,textarea,select{font-family:inherit;}
+    #scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--white);z-index:9999;transition:width .1s linear;}
+
+    /* NAV */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);z-index:1000;transition:background .4s var(--ease-out);}
+    .navbar.scrolled{background:rgba(10,10,10,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,245,240,.06);}
+    .nav-logo{font-family:var(--font-display);font-size:1.5rem;letter-spacing:-.02em;color:var(--white);cursor:pointer;user-select:none;}
+    .nav-logo:hover{opacity:.75;}
+    .nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+    .nav-links a{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-200);transition:color .2s;position:relative;}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--white);transition:width .3s var(--ease-out);}
+    .nav-links a:hover{color:var(--white);} .nav-links a:hover::after{width:100%;}
+    .nav-admin-btn{display:none;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+    .hamburger span{display:block;width:24px;height:1px;background:var(--white);transition:all .3s var(--ease-out);}
+    .hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+    .mobile-menu{position:fixed;top:var(--nav-h);left:0;right:0;background:var(--black);border-bottom:1px solid var(--grey-800);padding:1.5rem clamp(1.5rem,5vw,4rem);z-index:999;transform:translateY(-100%);opacity:0;transition:all .35s var(--ease-out);pointer-events:none;}
+    .mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:all;}
+    .mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:1.25rem;}
+    .mobile-menu a{font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-200);}
+
+    /* SECTION */
+    section{padding:clamp(5rem,12vw,9rem) clamp(1.5rem,8vw,10rem);}
+    .section-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-400);margin-bottom:1rem;display:flex;align-items:center;gap:1rem;}
+    .section-label::before{content:'';display:inline-block;width:2rem;height:1px;background:var(--grey-600);}
+    .section-title{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4rem);font-weight:400;line-height:1.1;letter-spacing:-.02em;margin-bottom:1rem;}
+    .section-divider{width:100%;height:1px;background:var(--grey-800);margin-bottom:3.5rem;}
+    .fade-in{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease-out),transform .75s var(--ease-out);}
+    .fade-in.visible{opacity:1;transform:translateY(0);}
+    .fade-in-delay-1{transition-delay:.1s;} .fade-in-delay-2{transition-delay:.2s;} .fade-in-delay-3{transition-delay:.3s;} .fade-in-delay-4{transition-delay:.4s;}
+
+    /* HERO */
+    #home{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--nav-h)+2rem);padding-bottom:clamp(4rem,8vw,6rem);padding-left:clamp(1.5rem,5vw,4rem);padding-right:clamp(1.5rem,5vw,4rem);position:relative;overflow:hidden;}
+    .hero-bg-line{position:absolute;top:0;bottom:0;width:1px;background:var(--grey-800);pointer-events:none;}
+    .hero-bg-line:nth-child(1){left:20%;} .hero-bg-line:nth-child(2){left:50%;} .hero-bg-line:nth-child(3){left:80%;}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:flex-end;}
+    .hero-eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-400);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem;}
+    .hero-eyebrow::before{content:'';display:block;width:2rem;height:1px;background:var(--grey-600);}
+    .hero-name{font-family:var(--font-display);font-size:clamp(2.2rem,5.5vw,5.5rem);font-weight:400;line-height:1;letter-spacing:-.03em;margin-bottom:1.5rem;}
+    .hero-name em{font-style:italic;color:var(--grey-200);}
+    .hero-role{font-size:clamp(.9rem,2vw,1.1rem);color:var(--grey-200);font-weight:300;margin-bottom:2rem;}
+    .typing-cursor{display:inline-block;width:2px;height:1em;background:var(--white);margin-left:2px;vertical-align:middle;animation:blink .9s step-end infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+    .hero-intro{font-size:.95rem;color:var(--grey-400);max-width:42ch;line-height:1.9;margin-bottom:2.5rem;}
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+    .btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--white);color:var(--black);padding:.7rem 1.5rem;font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:all .25s var(--ease-out);}
+    .btn-primary:hover{background:var(--grey-200);transform:translateY(-1px);}
+    .btn-outline{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--grey-600);color:var(--grey-200);padding:.7rem 1.5rem;font-size:.8rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:all .25s var(--ease-out);}
+    .btn-outline:hover{border-color:var(--white);color:var(--white);transform:translateY(-1px);}
+    .hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:2rem;}
+    .profile-frame{width:clamp(200px,30vw,340px);aspect-ratio:3/4;position:relative;overflow:hidden;}
+    .profile-img{width:100%;height:100%;object-fit:cover;}
+
+    /* ABOUT */
+    #about{border-top:1px solid var(--grey-800);}
+    .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(3rem,6vw,7rem);align-items:start;}
+    .about-left{position:sticky;top:calc(var(--nav-h)+2rem);}
+    .about-text{font-size:1.05rem;color:var(--grey-200);line-height:1.9;margin-bottom:1.5rem;text-align:justify;}
+    .about-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;border-top:1px solid var(--grey-800);padding-top:2rem;margin-top:2rem;}
+    .about-stat-number{font-family:var(--font-display);font-size:2.5rem;line-height:1;margin-bottom:.25rem;}
+    .about-stat-label{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-400);}
+    .about-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;}
+    .tag{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-400);border:1px solid var(--grey-800);padding:.3rem .8rem;border-radius:2px;transition:all .2s;}
+    .tag:hover{color:var(--white);border-color:var(--grey-600);}
+
+    /* SKILLS — user-uploaded image cards */
+    #skills{border-top:1px solid var(--grey-800);}
+    .skills-logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;}
+    .skill-logo-card{border:1px solid var(--grey-800);border-radius:3px;display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:all .28s var(--ease-out);background:var(--black);}
+    .skill-logo-card:hover{border-color:var(--grey-600);background:var(--grey-800);transform:translateY(-4px);}
+    .skill-img-area{width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--grey-800);display:flex;align-items:center;justify-content:center;}
+    .skill-img-area img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease-out),filter .3s;}
+    .skill-logo-card:hover .skill-img-area img{transform:scale(1.06);filter:brightness(1.08);}
+    /* placeholder when no image uploaded */
+    .skill-img-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;color:var(--grey-600);}
+    .skill-img-placeholder-icon{font-size:1.4rem;line-height:1;}
+    .skill-img-placeholder-txt{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;}
+    .skill-logo-name{padding:.65rem .5rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-400);text-align:center;line-height:1.3;width:100%;transition:color .2s;}
+    .skill-logo-card:hover .skill-logo-name{color:var(--grey-200);}
+    /* Order badge on skill card */
+    .skill-order-badge{position:absolute;top:.35rem;left:.35rem;font-size:.58rem;letter-spacing:.1em;color:var(--grey-600);font-family:var(--font-body);line-height:1;z-index:1;}
+    /* Category group heading */
+    .skill-category-heading{grid-column:1/-1;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey-600);padding-bottom:.5rem;border-bottom:1px solid var(--grey-800);margin-bottom:.25rem;margin-top:1.25rem;}
+    .skill-category-heading:first-child{margin-top:0;}
+
+    /* PROJECTS — separated cards with full gap */
+    #projects{border-top:1px solid var(--grey-800);}
+    .projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+    /* filter tabs removed — categories now shown as badges on cards */
+    /* SEPARATED — use gap not gap:1.5px */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:1.5rem;background:transparent;}
+    .project-card{background:var(--grey-800);border:1px solid var(--grey-800);border-radius:4px;overflow:hidden;transition:all .35s var(--ease-out);}
+    .project-card:hover{border-color:var(--grey-600);transform:translateY(-4px);}
+    .project-img-wrap{aspect-ratio:16/9;overflow:hidden;background:#111;position:relative;}
+    .project-img{width:100%;height:100%;object-fit:cover;filter:grayscale(30%);transition:all .5s var(--ease-out);}
+    .project-card:hover .project-img{filter:grayscale(0%);transform:scale(1.03);}
+    .project-img-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:var(--grey-600);font-size:1.5rem;}
+    .project-body{padding:1.75rem;}
+    .project-num{font-size:.68rem;letter-spacing:.15em;color:var(--grey-600);margin-bottom:.6rem;}
+    .project-title{font-family:var(--font-display);font-size:1.35rem;font-weight:400;margin-bottom:.65rem;line-height:1.2;}
+    .project-desc{font-size:.85rem;color:var(--grey-400);line-height:1.75;margin-bottom:1.1rem;}
+    .project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem;}
+    .stack-tag{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-600);border:1px solid var(--grey-600);padding:.2rem .6rem;border-radius:2px;}
+    .project-footer{border-top:1px solid var(--grey-600);padding-top:1rem;margin-top:.25rem;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;}
+    .project-link{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grey-400);display:inline-flex;align-items:center;gap:.4rem;transition:color .2s;padding:.3rem .7rem;border:1px solid var(--grey-600);border-radius:2px;}
+    .project-link:hover{color:var(--white);border-color:var(--grey-200);}
+    .project-link.pdf-link{color:#e88;}
+    .project-link.pdf-link:hover{color:#faa;border-color:#faa;}
+    .project-link.doc-link{color:#88e;}
+    .project-link.doc-link:hover{color:#aaf;border-color:#aaf;}
+    .project-link.iges-link{color:#8ea;}
+    .project-link.iges-link:hover{color:#afc;border-color:#afc;}
+
+    /* 3D VIEWER MODAL */
+    .viewer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:3000;display:flex;align-items:center;justify-content:center;padding:1rem;}
+    .viewer-box{background:var(--grey-800);border:1px solid var(--grey-600);border-radius:4px;width:100%;max-width:900px;padding:2rem;position:relative;}
+    .viewer-title{font-family:var(--font-display);font-size:1.25rem;font-weight:400;margin-bottom:1rem;}
+    .viewer-iframe-wrap{width:100%;aspect-ratio:16/9;background:#000;border-radius:2px;overflow:hidden;border:1px solid var(--grey-600);}
+    .viewer-iframe-wrap iframe{width:100%;height:100%;border:none;}
+    .viewer-close{position:absolute;top:1rem;right:1rem;color:var(--grey-400);font-size:1.25rem;cursor:pointer;transition:color .2s;}
+    .viewer-close:hover{color:var(--white);}
+    .iges-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;height:100%;color:var(--grey-400);padding:2rem;text-align:center;}
+    .iges-placeholder-icon{font-size:3rem;}
+    .iges-placeholder-text{font-size:.85rem;line-height:1.6;}
+
+    /* PDF VIEWER MODAL */
+    .pdf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:3100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;}
+    .pdf-modal-box{background:var(--grey-800);border:1px solid var(--grey-600);border-radius:4px;width:100%;max-width:860px;max-height:90vh;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+    .pdf-modal-header{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.25rem;border-bottom:1px solid var(--grey-600);flex-shrink:0;gap:.75rem;}
+    .pdf-modal-title{font-size:.85rem;font-weight:500;color:var(--grey-200);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;}
+    .pdf-modal-close{color:var(--grey-400);font-size:1.2rem;cursor:pointer;transition:color .2s;flex-shrink:0;line-height:1;}
+    .pdf-modal-close:hover{color:var(--white);}
+    .pdf-embed-wrap{flex:1;overflow:hidden;min-height:0;}
+    .pdf-embed-wrap iframe{width:100%;height:100%;border:none;min-height:60vh;display:block;}
+    /* Download footer — only shown when allowDownload=true */
+    .pdf-modal-footer{display:flex;align-items:center;justify-content:center;padding:.85rem 1.25rem;border-top:1px solid var(--grey-600);flex-shrink:0;background:var(--grey-800);}
+    .pdf-download-btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--white);color:var(--black);padding:.6rem 1.4rem;font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border-radius:2px;border:none;cursor:pointer;font-family:var(--font-body);transition:all .22s var(--ease-out);text-decoration:none;}
+    .pdf-download-btn:hover{background:var(--grey-200);transform:translateY(-1px);}
+    .pdf-download-btn:active{transform:translateY(0);}
+    .pdf-download-icon{width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    @media(max-width:480px){
+      .pdf-modal-footer{padding:.7rem 1rem;}
+      .pdf-download-btn{font-size:.75rem;padding:.55rem 1.1rem;}
+    }
+
+    /* EXPERIENCE */
+    #experience{border-top:1px solid var(--grey-800);}
+    .experience-list{display:flex;flex-direction:column;}
+    .exp-item{display:grid;grid-template-columns:200px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--grey-800);}
+    .exp-item:first-child{border-top:1px solid var(--grey-800);}
+    .exp-duration{font-size:.75rem;letter-spacing:.08em;color:var(--grey-600);text-transform:uppercase;margin-bottom:.5rem;}
+    .exp-type{font-size:.7rem;color:var(--grey-600);border:1px solid var(--grey-800);display:inline-block;padding:.2rem .6rem;border-radius:2px;margin-top:.25rem;text-transform:uppercase;letter-spacing:.06em;}
+    .exp-role{font-family:var(--font-display);font-size:1.5rem;font-weight:400;margin-bottom:.25rem;}
+    .exp-company{font-size:.85rem;color:var(--grey-400);margin-bottom:1.25rem;}
+    .exp-responsibilities{font-size:.875rem;color:var(--grey-400);line-height:1.8;margin-bottom:1.25rem;}
+    .exp-skills-gained{display:flex;flex-wrap:wrap;gap:.4rem;}
+
+    /* EDUCATION */
+    #education{border-top:1px solid var(--grey-800);}
+    .edu-timeline{display:flex;flex-direction:column;}
+    .edu-item{display:grid;grid-template-columns:180px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--grey-800);}
+    .edu-item:first-child{border-top:1px solid var(--grey-800);}
+    .edu-type-badge{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-600);border:1px solid var(--grey-800);display:inline-block;padding:.2rem .6rem;border-radius:2px;margin-bottom:.6rem;}
+    .edu-years{font-size:.75rem;letter-spacing:.08em;color:var(--grey-600);text-transform:uppercase;}
+    .edu-degree{font-family:var(--font-display);font-size:1.5rem;font-weight:400;line-height:1.2;margin-bottom:.4rem;}
+    .edu-institute{font-size:.875rem;color:var(--grey-400);margin-bottom:1.25rem;}
+    .edu-honors-badge{display:inline-block;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-400);border:1px solid var(--grey-600);padding:.2rem .7rem;border-radius:2px;margin-left:.6rem;vertical-align:middle;}
+    .edu-achievements{list-style:none;display:flex;flex-direction:column;gap:.45rem;}
+    .edu-achievement{font-size:.8rem;color:var(--grey-600);display:flex;gap:.5rem;align-items:baseline;}
+    .edu-achievement::before{content:'—';color:var(--grey-800);flex-shrink:0;}
+
+    /* CERTIFICATIONS — image + PDF cards */
+    #certifications{border-top:1px solid var(--grey-800);}
+    .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;}
+    .cert-card{border:1px solid var(--grey-800);border-radius:4px;overflow:hidden;transition:all .25s var(--ease-out);}
+    .cert-card.clickable{cursor:pointer;}
+    .cert-card.clickable:hover{border-color:var(--grey-600);transform:translateY(-3px);}
+    /* Top area: shows cover image OR pdf icon placeholder */
+    .cert-top{width:100%;aspect-ratio:16/9;position:relative;background:var(--grey-800);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;overflow:hidden;}
+    .cert-cover-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s var(--ease-out);}
+    .cert-card.clickable:hover .cert-cover-img{transform:scale(1.04);}
+    /* PDF icon shown when no cover image */
+    .cert-pdf-icon{font-size:2.4rem;line-height:1;}
+    .cert-pdf-status{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;}
+    .cert-pdf-hint{font-size:.62rem;color:var(--grey-600);}
+    /* Hover overlay on clickable cards */
+    .cert-top-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);display:flex;align-items:center;justify-content:center;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--white);opacity:0;transition:all .25s;}
+    .cert-card.clickable:hover .cert-top-overlay{background:rgba(0,0,0,.5);opacity:1;}
+    .cert-body{padding:1.1rem 1.25rem;}
+    .cert-name{font-size:.95rem;font-weight:500;margin-bottom:.3rem;}
+    .cert-issuer{font-size:.78rem;color:var(--grey-400);margin-bottom:.35rem;}
+    .cert-date{font-size:.7rem;letter-spacing:.1em;color:var(--grey-600);text-transform:uppercase;}
+    .cert-thumb-ph{width:80px;height:52px;background:var(--grey-600);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--grey-400);text-transform:uppercase;letter-spacing:.04em;text-align:center;}
+
+    /* CONTACT */
+    #contact{border-top:1px solid var(--grey-800);}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,7rem);}
+    .contact-big-text{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,5rem);font-weight:400;line-height:1.05;letter-spacing:-.02em;margin-bottom:2.5rem;}
+    .contact-big-text em{font-style:italic;color:var(--grey-200);}
+    .contact-info{display:flex;flex-direction:column;gap:1.25rem;}
+    .contact-info-item{display:flex;align-items:center;gap:1rem;font-size:.875rem;}
+    .contact-info-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-600);min-width:60px;}
+    .contact-info-val{color:var(--grey-200);transition:color .2s;} a.contact-info-val:hover{color:var(--white);}
+    .contact-form{display:flex;flex-direction:column;gap:1.25rem;}
+    .form-group{display:flex;flex-direction:column;gap:.5rem;}
+    .form-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-600);}
+    .form-input,.form-textarea{background:transparent;border:1px solid var(--grey-800);color:var(--white);padding:.85rem 1rem;font-size:.875rem;border-radius:2px;outline:none;transition:border-color .2s;width:100%;}
+    .form-input:focus,.form-textarea:focus{border-color:var(--grey-400);}
+    .form-textarea{min-height:140px;resize:vertical;}
+    .form-status{font-size:.8rem;padding:.75rem 1rem;border-radius:2px;display:none;}
+    .form-status.success{display:block;background:rgba(255,255,255,.05);color:var(--grey-200);border:1px solid var(--grey-800);}
+    .form-status.error{display:block;background:rgba(255,80,80,.08);color:#f88;border:1px solid rgba(255,80,80,.2);}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--grey-800);padding:2rem clamp(1.5rem,8vw,10rem);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+    .footer-copy{font-size:.78rem;color:var(--grey-600);}
+    .footer-links{display:flex;gap:1.5rem;}
+    .footer-link{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-600);transition:color .2s;}
+    .footer-link:hover{color:var(--white);}
+
+    /* ════ ADMIN PANEL ════ */
+    .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;}
+    .admin-modal{background:var(--grey-800);border:1px solid var(--grey-600);border-radius:4px;width:100%;max-width:920px;max-height:90vh;overflow-y:auto;padding:2.5rem;position:relative;}
+    .admin-modal h2{font-family:var(--font-display);font-size:2rem;font-weight:400;margin-bottom:.25rem;}
+    .admin-subtitle{color:var(--grey-400);font-size:.875rem;margin-bottom:2rem;}
+    .admin-tabs{display:flex;gap:0;border-bottom:1px solid var(--grey-600);margin-bottom:2rem;overflow-x:auto;}
+    .admin-tab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-600);padding:.6rem 1.1rem;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;cursor:pointer;background:none;}
+    .admin-tab.active{color:var(--white);border-bottom-color:var(--white);}
+    .admin-tab:hover{color:var(--grey-200);}
+    .admin-field{margin-bottom:1.25rem;}
+    .admin-label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-400);margin-bottom:.4rem;}
+    .admin-input,.admin-textarea,.admin-select{width:100%;background:var(--black);border:1px solid var(--grey-600);color:var(--white);padding:.7rem .9rem;font-size:.875rem;font-family:inherit;border-radius:2px;outline:none;transition:border-color .2s;}
+    .admin-input:focus,.admin-textarea:focus,.admin-select:focus{border-color:var(--grey-200);}
+    .admin-textarea{min-height:90px;resize:vertical;}
+    .admin-2col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .admin-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+    .admin-save-btn{background:var(--white);color:var(--black);padding:.65rem 1.5rem;font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:background .2s;cursor:pointer;border:none;font-family:inherit;}
+    .admin-save-btn:hover{background:var(--grey-200);}
+    .admin-danger-btn{background:transparent;color:#f88;padding:.5rem 1rem;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;border:1px solid rgba(255,128,128,.3);transition:all .2s;cursor:pointer;font-family:inherit;}
+    .admin-danger-btn:hover{background:rgba(255,128,128,.08);}
+    .admin-add-btn{background:transparent;color:var(--grey-200);padding:.5rem 1rem;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;border:1px solid var(--grey-600);transition:all .2s;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:.5rem;}
+    .admin-add-btn:hover{color:var(--white);border-color:var(--grey-200);}
+    .admin-card-item{border:1px solid var(--grey-600);border-radius:2px;padding:1.25rem;margin-bottom:1rem;}
+    .admin-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;}
+    .admin-card-title{font-size:.875rem;font-weight:500;color:var(--grey-200);}
+    .admin-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;}
+    .admin-hint{font-size:.72rem;color:var(--grey-600);line-height:1.6;}
+    .admin-profile-preview{width:100px;height:130px;object-fit:cover;border:1px solid var(--grey-600);border-radius:2px;margin-bottom:.75rem;}
+    .admin-profile-ph{width:100px;height:130px;background:var(--grey-600);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--grey-400);font-size:.7rem;margin-bottom:.75rem;text-align:center;padding:.5rem;text-transform:uppercase;letter-spacing:.06em;}
+    /* file badges */
+    .file-badge{font-size:.65rem;padding:.2rem .5rem;border-radius:2px;border:1px solid;display:inline-block;margin-top:.25rem;}
+    .file-badge.pdf{color:#f88;border-color:rgba(255,136,136,.4);}
+    .file-badge.doc{color:#88e;border-color:rgba(136,136,238,.4);}
+    .file-badge.iges{color:#8ea;border-color:rgba(136,234,160,.4);}
+    .file-badge.img{color:#e8a;border-color:rgba(238,160,136,.4);}
+
+    /* Lockout warning */
+    /* Google Sign-In styles above */
+
+    /* Google Sign-In button */
+    .google-signin-btn{display:flex;align-items:center;justify-content:center;gap:.75rem;background:#fff;color:#3c4043;border:1px solid #dadce0;border-radius:4px;padding:.75rem 1.5rem;font-size:.9rem;font-weight:500;font-family:inherit;cursor:pointer;transition:all .2s;width:100%;box-shadow:0 1px 3px rgba(0,0,0,.15);}
+    .google-signin-btn:hover{background:#f8f9fa;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+    .google-signin-btn:active{background:#f1f3f4;}
+    .google-signin-btn svg{flex-shrink:0;}
+    .google-blocked{background:rgba(255,80,80,.08);border:1px solid rgba(255,80,80,.3);border-radius:3px;padding:1rem;text-align:center;font-size:.85rem;color:#f88;}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:2rem;right:2rem;background:var(--white);color:var(--black);padding:.75rem 1.25rem;border-radius:2px;font-size:.825rem;font-weight:500;z-index:5000;transform:translateY(1rem);opacity:0;transition:all .35s var(--ease-out);pointer-events:none;}
+    .toast.visible{transform:translateY(0);opacity:1;}
+
+    /* LOADING SCREEN */
+    .app-loading{position:fixed;inset:0;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;z-index:9998;}
+    .app-loading-logo{font-family:var(--font-display);font-size:4rem;color:var(--white);letter-spacing:-.04em;}
+    .app-loading-bar{width:120px;height:1px;background:var(--grey-800);position:relative;overflow:hidden;}
+    .app-loading-bar::after{content:'';position:absolute;top:0;left:-60%;width:60%;height:100%;background:var(--white);animation:loading-slide 1.2s ease-in-out infinite;}
+    @keyframes loading-slide{0%{left:-60%}100%{left:110%}}
+    .app-loading-text{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-600);}
+
+    /* SYNC STATUS INDICATOR */
+    .sync-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:.4rem;flex-shrink:0;}
+    .sync-dot.synced{background:#4caf50;}
+    .sync-dot.syncing{background:#ff9800;animation:pulse .8s ease-in-out infinite;}
+    .sync-dot.error{background:#f44336;}
+    .sync-dot.local{background:var(--grey-600);}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+    /* SUPABASE SETUP SCREEN (inside admin) */
+    .sb-setup{max-width:520px;margin:0 auto;padding:1rem 0;}
+    .sb-setup-title{font-family:var(--font-display);font-size:1.6rem;font-weight:400;margin-bottom:.5rem;}
+    .sb-setup-sub{font-size:.875rem;color:var(--grey-400);margin-bottom:2rem;line-height:1.7;}
+    .sb-step{border:1px solid var(--grey-600);border-radius:3px;padding:1.25rem;margin-bottom:1rem;}
+    .sb-step-num{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey-600);margin-bottom:.5rem;}
+    .sb-step-title{font-size:.9rem;font-weight:500;color:var(--grey-200);margin-bottom:.5rem;}
+    .sb-step-desc{font-size:.8rem;color:var(--grey-600);line-height:1.7;margin-bottom:.75rem;}
+    .sb-step code{background:var(--grey-800);padding:.1rem .4rem;border-radius:2px;font-size:.78rem;color:var(--grey-200);font-family:monospace;}
+    .sb-step pre{background:var(--black);border:1px solid var(--grey-800);padding:.75rem 1rem;border-radius:2px;font-size:.75rem;color:var(--grey-200);overflow-x:auto;margin:.5rem 0;font-family:monospace;line-height:1.6;white-space:pre;}
+    .sb-status-bar{display:flex;align-items:center;gap:.5rem;font-size:.78rem;padding:.6rem 1rem;border-radius:2px;margin-bottom:1rem;}
+    .sb-status-bar.ok{background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.3);color:#81c784;}
+    .sb-status-bar.err{background:rgba(244,67,54,.08);border:1px solid rgba(244,67,54,.25);color:#ef9a9a;}
+    .sb-status-bar.info{background:rgba(255,255,255,.04);border:1px solid var(--grey-800);color:var(--grey-400);}
+    .sb-skip-btn{font-size:.75rem;color:var(--grey-600);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;margin-top:.75rem;}
+    .sb-skip-btn:hover{color:var(--grey-400);}
+    /* Email config tab */
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr;}
+      .hero-right{align-items:flex-end;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;}
+      .about-grid{grid-template-columns:1fr;} .about-left{position:static;}
+      .exp-item,.edu-item{grid-template-columns:1fr;gap:.5rem;}
+      .contact-grid{grid-template-columns:1fr;}
+      .projects-grid{grid-template-columns:1fr;}
+      .hero-name{font-size:clamp(2rem,7vw,4rem);}
+    }
+    @media(max-width:640px){
+      section{padding-left:1.25rem;padding-right:1.25rem;}
+      footer{padding-left:1.25rem;padding-right:1.25rem;}
+      .navbar{padding:0 1.25rem;} .nav-links{display:none;} .hamburger{display:flex;}
+      .admin-2col,.admin-3col{grid-template-columns:1fr;}
+      .admin-modal{padding:1.5rem;}
+      .skills-grid-new{grid-template-columns:1fr;}
+      .hero-name{font-size:clamp(1.9rem,9vw,3rem);line-height:1.05;}
+      .hero-intro{font-size:.875rem;}
+      .hero-actions{flex-direction:column;align-items:flex-start;}
+    }
+    .hidden-input{display:none;}
+  </style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="root"></div>
+<div id="toast" class="toast"></div>
+<input type="file" id="fi-profile"   class="hidden-input" accept="image/*"/>
+<input type="file" id="fi-resume"    class="hidden-input" accept=".pdf"/>
+<input type="file" id="fi-skill-img" class="hidden-input" accept="image/*"/>
+<input type="file" id="fi-proj-img"  class="hidden-input" accept="image/*"/>
+<input type="file" id="fi-proj-pdf"  class="hidden-input" accept=".pdf,.doc,.docx"/>
+<input type="file" id="fi-proj-iges" class="hidden-input" accept=".igs,.iges,.step,.stp"/>
+<input type="file" id="fi-cert-pdf"  class="hidden-input" accept=".pdf"/>
+<input type="file" id="fi-cert-img"  class="hidden-input" accept="image/*"/>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+/* ══ ADMIN AUTH — Google Sign-In (Firebase) ══
+   Only the whitelisted Gmail can access the admin panel.
+   Everyone else is blocked even if they sign in with Google. */
+
+
+/* ══ DEFAULT DATA ══ */
+const DEFAULT_DATA = {
+  home:{
+    name:"Sivakumar", nameSuffix:"Thirumurugan",
+    role:"Mechanical Design Engineer", roleAlt:"CAD Specialist", roleAlt2:"Product Development",
+    intro:"I'm a Mechanical Design Engineer specialising in 3D modelling, simulation, and product development. Proficient in SolidWorks, CATIA, Ansys and GD&T, I bring precision engineering to every project from concept to manufacture.",
+    linkedIn:"https://linkedin.com", github:"https://github.com",
+    email:"sivakumar@email.com", phone:"+91 98765 43210",
+    resumeFile:null, resumeName:"",
+    profileImage:null,
+  },
+  about:{
+    bio1:"I am Sivakumar, a Mechanical Design Engineer with hands-on experience in CAD modelling, FEA simulation, and manufacturing process optimisation. I thrive at converting complex requirements into precise engineering designs.",
+    bio2:"My work spans from conceptual sketching to detailed 3D models, tolerance analysis using GD&T, and simulation-driven validation with Ansys and CFD tools. I believe every gram and every tolerance matters.",
+    bio3:"My goal is to contribute to cutting-edge product design — whether in aerospace, automotive, or industrial machinery — where precision engineering creates real-world impact.",
+    interests:["3D Modelling","FEA & Simulation","Product Design","GD&T","DFM/DFA","Additive Manufacturing","CFD","PLM Systems"],
+    projectsBuilt:"10+", certifications:"5+",
+  },
+  skills:[
+    {id:1,  order:1,  category:"CAD Tools",          name:"SolidWorks",        image:null},
+    {id:2,  order:2,  category:"CAD Tools",          name:"Autodesk Inventor", image:null},
+    {id:3,  order:3,  category:"CAD Tools",          name:"CATIA",             image:null},
+    {id:4,  order:4,  category:"CAD Tools",          name:"Siemens NX",        image:null},
+    {id:5,  order:5,  category:"CAD Tools",          name:"Creo",              image:null},
+    {id:6,  order:6,  category:"CAD Tools",          name:"Fusion 360",        image:null},
+    {id:7,  order:7,  category:"CAD Tools",          name:"Onshape",           image:null},
+    {id:8,  order:8,  category:"Simulation",         name:"Ansys",             image:null},
+    {id:9,  order:9,  category:"Simulation",         name:"FEA",               image:null},
+    {id:10, order:10, category:"Simulation",         name:"CFD",               image:null},
+    {id:11, order:11, category:"Standards & Methods",name:"GD&T (ASME/ISO)",   image:null},
+    {id:12, order:12, category:"Standards & Methods",name:"DFM",               image:null},
+    {id:13, order:13, category:"Standards & Methods",name:"DFA",               image:null},
+    {id:14, order:14, category:"Manufacturing",      name:"3D Print – FDM",    image:null},
+    {id:15, order:15, category:"Manufacturing",      name:"3D Print – SLA",    image:null},
+    {id:16, order:16, category:"Documentation",      name:"BOM",               image:null},
+    {id:17, order:17, category:"Documentation",      name:"Technical Writing", image:null},
+    {id:18, order:18, category:"Documentation",      name:"MS Word",           image:null},
+    {id:19, order:19, category:"Documentation",      name:"MS PowerPoint",     image:null},
+    {id:20, order:20, category:"Documentation",      name:"MS Excel",          image:null},
+    {id:21, order:21, category:"PLM & Materials",   name:"PLM",               image:null},
+    {id:22, order:22, category:"PLM & Materials",   name:"PLA",               image:null},
+  ],
+  projects:[
+    {id:1,title:"Suspension Bracket Redesign",description:"Redesigned a vehicle suspension bracket for weight reduction without compromising structural integrity. Used topology optimisation in Ansys and validated with FEA.",stack:["SolidWorks","Ansys","GD&T","DFM"],liveUrl:"",githubUrl:"",image:null,reportFile:null,reportName:"",igesFile:null,igesName:"",filter:"FEA"},
+    {id:2,title:"Heat Exchanger CFD Analysis",description:"Performed CFD simulation of shell-and-tube heat exchanger to optimise flow distribution and thermal efficiency under various operating conditions.",stack:["CATIA","Ansys Fluent","CFD"],liveUrl:"",githubUrl:"",image:null,reportFile:null,reportName:"",igesFile:null,igesName:"",filter:"CFD"},
+    {id:3,title:"Additive Manufacturing Fixture",description:"Designed and 3D-printed (FDM) a custom machining fixture reducing setup time by 40%. Iterated through rapid prototyping cycles.",stack:["Fusion 360","FDM Printing","DFA"],liveUrl:"",githubUrl:"",image:null,reportFile:null,reportName:"",igesFile:null,igesName:"",filter:"CAD"},
+  ],
+  experience:[
+    {id:1,role:"Design Engineer Intern",company:"Precision Engineering Ltd.",from:"Jun 2024",to:"Aug 2024",responsibilities:"Developed detailed 3D models and 2D drawings for industrial components. Conducted FEA simulations using Ansys and collaborated with manufacturing teams for DFM review.",skills:["SolidWorks","Ansys","GD&T","DFM","BOM"]},
+    {id:2,role:"CAD Trainee",company:"AutoDesk Training Centre",from:"Jan 2024",to:"Mar 2024",responsibilities:"Completed advanced training in Autodesk Inventor and Fusion 360. Created assembly models, exploded views, and technical drawings to ASME standards.",skills:["Inventor","Fusion 360","Technical Drawing","ASME"]},
+  ],
+  education:[
+    {id:1,type:"Schooling",degree:"Higher Secondary (12th Grade)",honors:"",college:"Your School Name, Tamil Nadu",from:"2018",to:"2020",achievements:["Score: 90%","Stream: Physics, Chemistry, Mathematics","Distinction in Mathematics"]},
+    {id:2,type:"Undergraduate",degree:"B.E. Mechanical Engineering",honors:"Honors",college:"Your College Name, Tamil Nadu",from:"2021",to:"2025",achievements:["CGPA: 8.5 / 10.0","Best Project Award — CAD Design","SAE Collegiate Team Member","National Design Competition – Top 5"]},
+    {id:3,type:"Postgraduate",degree:"M.Tech Product Design (Planned)",honors:"",college:"Target Institution — TBD",from:"2026",to:"2028",achievements:["Focus: Advanced Manufacturing & Simulation","Research interest: Topology Optimisation"]},
+  ],
+  certifications:[
+    {id:1,name:"SolidWorks CSWA",issuer:"Dassault Systèmes",date:"2024",pdfFile:null,pdfName:"",coverImage:null},
+    {id:2,name:"Ansys Simulation Certification",issuer:"Ansys Inc.",date:"2024",pdfFile:null,pdfName:"",coverImage:null},
+    {id:3,name:"GD&T Professional",issuer:"ASME",date:"2023",pdfFile:null,pdfName:"",coverImage:null},
+    {id:4,name:"Autodesk Certified User",issuer:"Autodesk",date:"2023",pdfFile:null,pdfName:"",coverImage:null},
+    {id:5,name:"CATIA V5 Associate",issuer:"Dassault Systèmes",date:"2024",pdfFile:null,pdfName:"",coverImage:null},
+  ],
+};
+
+/* ── HELPERS ── */
+function showToast(msg,dur=3000){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('visible');setTimeout(()=>el.classList.remove('visible'),dur);}
+
+
+/* ══════════════════════════════════════════════════════
+   FIREBASE INTEGRATION
+   ══════════════════════════════════════════════════════
+   Firestore: stores all portfolio data in one document
+   Storage:   stores images and PDFs as files
+   ══════════════════════════════════════════════════════ */
+
+const FIREBASE_CONFIG = {
+  apiKey:            "AIzaSyAYWv44J8cHhmXKIoddnW63MY92aGArlWs",
+  authDomain:        "siva-portfolio-77d51.firebaseapp.com",
+  projectId:         "siva-portfolio-77d51",
+  storageBucket:     "siva-portfolio-77d51.firebasestorage.app",
+  messagingSenderId: "50658153959",
+  appId:             "1:50658153959:web:d2c2efaf01189b98655942"
+};
+
+const DATA_KEY_LS = 'siva_pf_v5';
+
+/* ── Only this Gmail can access the admin panel ── */
+const ADMIN_EMAIL = 'sivakumarthirumurugan@gmail.com';
+
+/* ── TEST MODE ──
+   Set to true to bypass Google Auth for local testing.
+   SET BACK TO false BEFORE DEPLOYING TO NETLIFY. */
+const TEST_MODE = false;
+
+/* ── Initialise Firebase (once) ── */
+let _fbApp = null, _db = null, _storage = null, _auth = null;
+function getFirebase(){
+  if(!_fbApp){
+    _fbApp    = firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(FIREBASE_CONFIG);
+    _db       = firebase.firestore();
+    _storage  = firebase.storage();
+    _auth     = firebase.auth();
+  }
+  return {db:_db, storage:_storage, auth:_auth};
+}
+
+/* ── Google Sign-In ── */
+async function signInWithGoogle(){
+  const {auth} = getFirebase();
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  try{
+    const result = await auth.signInWithPopup(provider);
+    return result.user;
+  }catch(e){
+    console.warn('Google sign-in failed:',e.message);
+    return null;
+  }
+}
+
+/* ── Sign Out ── */
+async function signOut(){
+  const {auth} = getFirebase();
+  try{ await auth.signOut(); }
+  catch(e){ console.warn('Sign out failed:',e.message); }
+}
+
+
+
+/* ── Load portfolio data from Firestore ── */
+async function loadDataRemote(){
+  try{
+    const {db} = getFirebase();
+    const doc = await db.collection('portfolio').doc('main').get();
+    return doc.exists ? doc.data().payload : null;
+  }catch(e){
+    console.warn('Firebase load failed:',e.message);
+    return null;
+  }
+}
+
+/* ── Save portfolio data to Firestore ──
+   Images/PDFs stored as base64 are chunked into separate
+   Firestore docs to stay under the 1MB per-doc limit. ── */
+async function saveDataRemote(payload){
+  try{
+    const {db} = getFirebase();
+    /* Separate large base64 blobs into their own docs */
+    const slim   = JSON.parse(JSON.stringify(payload));
+    const blobs  = {};
+    const extractBlobs=(obj,path)=>{
+      if(!obj||typeof obj!=='object') return;
+      for(const k of Object.keys(obj)){
+        const v = obj[k];
+        if(typeof v==='string' && v.startsWith('data:')){
+          const key = path+'__'+k;
+          blobs[key] = v;
+          obj[k]     = '__BLOB__'+key;
+        } else {
+          extractBlobs(v, path+'.'+k);
+        }
+      }
+    };
+    extractBlobs(slim,'root');
+
+    /* Write main doc (text-only, no blobs) */
+    await db.collection('portfolio').doc('main').set({payload:slim, updated_at:new Date().toISOString()});
+
+    /* Write each blob to its own doc */
+    const batch = db.batch();
+    for(const [key,val] of Object.entries(blobs)){
+      const ref = db.collection('portfolio_blobs').doc(key.replace(/[^a-zA-Z0-9_\-]/g,'_'));
+      batch.set(ref, {data:val});
+    }
+    await batch.commit();
+    return true;
+  }catch(e){
+    console.warn('Firebase save failed:',e.message);
+    return false;
+  }
+}
+
+/* ── Load + reassemble blobs back into payload ── */
+async function loadDataRemoteFull(){
+  try{
+    const {db} = getFirebase();
+    const doc = await db.collection('portfolio').doc('main').get();
+    if(!doc.exists) return null;
+    const payload = doc.data().payload;
+
+    /* Reassemble blobs */
+    const reassemble=async(obj)=>{
+      if(!obj||typeof obj!=='object') return;
+      for(const k of Object.keys(obj)){
+        const v = obj[k];
+        if(typeof v==='string' && v.startsWith('__BLOB__')){
+          const key = v.replace('__BLOB__','').replace(/[^a-zA-Z0-9_\-]/g,'_');
+          try{
+            const blobDoc = await db.collection('portfolio_blobs').doc(key).get();
+            obj[k] = blobDoc.exists ? blobDoc.data().data : null;
+          }catch{ obj[k]=null; }
+        } else {
+          await reassemble(v);
+        }
+      }
+    };
+    await reassemble(payload);
+    return payload;
+  }catch(e){
+    console.warn('Firebase load full failed:',e.message);
+    return null;
+  }
+}
+
+/* ── Test Firebase connection ── */
+async function testFirebaseConnection(){
+  try{
+    const {db} = getFirebase();
+    await db.collection('portfolio').doc('ping').set({ping:true});
+    await db.collection('portfolio').doc('ping').delete();
+    return {ok:true, msg:'Connected to Firebase successfully!'};
+  }catch(e){
+    return {ok:false, msg:e.message};
+  }
+}
+
+/* ── Local fallback ── */
+function loadDataLocal(){ try{const s=localStorage.getItem(DATA_KEY_LS);return s?JSON.parse(s):DEFAULT_DATA;}catch{return DEFAULT_DATA;} }
+function saveDataLocal(d){
+  try{
+    /* Strip base64 blobs before saving locally — they live in Firestore */
+    const slim=JSON.parse(JSON.stringify(d));
+    const walk=obj=>{
+      if(!obj||typeof obj!=='object')return;
+      for(const k of Object.keys(obj)){
+        if(typeof obj[k]==='string'&&obj[k].startsWith('data:'))obj[k]=null;
+        else walk(obj[k]);
+      }
+    };
+    walk(slim);
+    localStorage.setItem(DATA_KEY_LS,JSON.stringify(slim));
+  }catch(e){ console.warn('localStorage save failed'); }
+}
+
+/* ── File picker promise (unchanged) ── */
+function pickFile(inputId){
+  return new Promise(resolve=>{
+    const inp=document.getElementById(inputId);
+    const fn=e=>{
+      const file=e.target.files[0];
+      inp.value='';
+      inp.removeEventListener('change',fn);
+      if(!file){resolve(null);return;}
+      const reader=new FileReader();
+      reader.onload=ev=>resolve({dataUrl:ev.target.result,name:file.name,size:file.size});
+      reader.readAsDataURL(file);
+    };
+    inp.addEventListener('change',fn);
+    inp.click();
+  });
+}
+
+/* ── HOOKS ── */
+function useTyping(words,speed=85,pause=2000){
+  const[text,setText]=useState('');
+  const[wi,setWi]=useState(0);
+  const[del,setDel]=useState(false);
+  useEffect(()=>{
+    const cur=words[wi%words.length];
+    const t=setTimeout(()=>{
+      if(!del){setText(cur.slice(0,text.length+1));if(text.length+1===cur.length)setTimeout(()=>setDel(true),pause);}
+      else{setText(cur.slice(0,text.length-1));if(text.length-1===0){setDel(false);setWi(i=>i+1);}}
+    },del?speed/2:speed);
+    return()=>clearTimeout(t);
+  },[text,del,wi]);
+  return text;
+}
+function useFadeIn(ref){
+  useEffect(()=>{
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.08});
+    const el=ref.current;
+    if(el)el.querySelectorAll('.fade-in').forEach(c=>obs.observe(c));
+    return()=>obs.disconnect();
+  },[]);
+}
+function ScrollProgress(){
+  useEffect(()=>{
+    const bar=document.getElementById('scroll-progress');
+    const fn=()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-document.documentElement.clientHeight)*100;bar.style.width=p+'%';};
+    window.addEventListener('scroll',fn);
+    return()=>window.removeEventListener('scroll',fn);
+  },[]);
+  return null;
+}
+
+/* ── NAVBAR ── */
+function Navbar({onAdminClick,data}){
+  const[scrolled,setScrolled]=useState(false);
+  const[menuOpen,setMenuOpen]=useState(false);
+  useEffect(()=>{const fn=()=>setScrolled(window.scrollY>40);window.addEventListener('scroll',fn);return()=>window.removeEventListener('scroll',fn);},[]);
+  const links=[{label:'About',href:'#about'},{label:'Skills',href:'#skills'},{label:'Projects',href:'#projects'},{label:'Experience',href:'#experience'},{label:'Education',href:'#education'},{label:'Certifications',href:'#certifications'},{label:'Contact',href:'#contact'}];
+  const go=(e,href)=>{e.preventDefault();setMenuOpen(false);document.querySelector(href)?.scrollIntoView({behavior:'smooth'});};
+  return(<>
+    <nav className={`navbar${scrolled?' scrolled':''}`}>
+      {/* S. logo — single click opens Admin Panel */}
+      <button className="nav-logo" onClick={onAdminClick} title="Admin Panel" aria-label="Open Admin Panel">S.</button>
+      <ul className="nav-links">{links.map(l=><li key={l.label}><a href={l.href} onClick={e=>go(e,l.href)}>{l.label}</a></li>)}</ul>
+      <button className={`hamburger${menuOpen?' open':''}`} onClick={()=>setMenuOpen(o=>!o)} aria-label="Menu"><span/><span/><span/></button>
+    </nav>
+    <div className={`mobile-menu${menuOpen?' open':''}`}>
+      <ul>{links.map(l=><li key={l.label}><a href={l.href} onClick={e=>go(e,l.href)}>{l.label}</a></li>)}</ul>
+    </div>
+  </>);
+}
+
+/* ── HERO ── */
+function Hero({data}){
+  const roles=[data.home.role,data.home.roleAlt,data.home.roleAlt2];
+  const typedRole=useTyping(roles);
+  const ref=useRef();useFadeIn(ref);
+  const[pdfView,setPdfView]=useState(null);
+  return(
+    <section id="home" ref={ref}>
+      <div className="hero-bg-line"/><div className="hero-bg-line"/><div className="hero-bg-line"/>
+      <div className="hero-grid">
+        <div>
+          <div className="hero-eyebrow fade-in">Available for opportunities</div>
+          <h1 className="hero-name fade-in fade-in-delay-1">
+            {data.home.name}{data.home.nameSuffix?' ':''}<em>{data.home.nameSuffix}</em>
+          </h1>
+          <div className="hero-role fade-in fade-in-delay-2"><span>{typedRole}<span className="typing-cursor"/></span></div>
+          <p className="hero-intro fade-in fade-in-delay-3">{data.home.intro}</p>
+          <div className="hero-actions fade-in fade-in-delay-4">
+            {data.home.resumeFile
+              ? <button
+                  className="btn-primary"
+                  onClick={()=>setPdfView({src:data.home.resumeFile, name:data.home.resumeName||'Resume.pdf'})}
+                >📄 Resume</button>
+              : <span className="btn-primary" style={{opacity:.45,cursor:'default'}}>📄 Resume</span>
+            }
+            <a href="#contact" className="btn-outline" onClick={e=>{e.preventDefault();document.querySelector('#contact')?.scrollIntoView({behavior:'smooth'});}}>📬 Contact</a>
+          </div>
+        </div>
+        <div className="hero-right">
+          <div className="profile-frame fade-in fade-in-delay-1">
+            {data.home.profileImage
+              ?<img src={data.home.profileImage} alt={data.home.name} className="profile-img"/>
+              :null
+            }
+          </div>
+        </div>
+      </div>
+      {pdfView&&<PdfViewer src={pdfView.src} name={pdfView.name} onClose={()=>setPdfView(null)} allowDownload={true}/>}
+    </section>
+  );
+}
+
+/* ── ABOUT ── */
+function About({data}){
+  const ref=useRef();useFadeIn(ref);
+  return(
+    <section id="about" ref={ref}>
+      <div className="section-label fade-in">About</div>
+      <div className="section-divider"/>
+      <div className="about-grid">
+        <div className="about-left fade-in">
+          <h2 className="section-title">Engineered<br/><em style={{fontStyle:'italic',color:'var(--grey-200)'}}>for precision.</em></h2>
+          <div className="about-stat-row">
+            <div><div className="about-stat-number">{data.about.projectsBuilt}</div><div className="about-stat-label">Projects</div></div>
+            <div><div className="about-stat-number">{data.about.certifications}</div><div className="about-stat-label">Certifications</div></div>
+          </div>
+        </div>
+        <div>
+          <p className="about-text fade-in fade-in-delay-1">{data.about.bio1}</p>
+          <p className="about-text fade-in fade-in-delay-2">{data.about.bio2}</p>
+          <p className="about-text fade-in fade-in-delay-3">{data.about.bio3}</p>
+          <div className="about-tags fade-in fade-in-delay-4">{data.about.interests.map(t=><span key={t} className="tag">{t}</span>)}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── SKILL CARD — user-uploaded image ── */
+function SkillLogoCard({skill}){
+  return(
+    <div className="skill-logo-card" style={{position:'relative'}}>
+      {/* Order badge */}
+      <span className="skill-order-badge">{String(skill.order||'').padStart(2,'0')}</span>
+      <div className="skill-img-area">
+        {skill.image
+          ? <img src={skill.image} alt={skill.name}/>
+          : <div className="skill-img-placeholder">
+              <span className="skill-img-placeholder-icon">⊕</span>
+              <span className="skill-img-placeholder-txt">No image</span>
+            </div>
+        }
+      </div>
+      <div className="skill-logo-name">{skill.name}</div>
+    </div>
+  );
+}
+
+/* ── SKILLS — sorted by order, grouped by category ── */
+function Skills({data}){
+  const ref=useRef();useFadeIn(ref);
+
+  /* Sort all skills by their order number */
+  const sorted=[...data.skills].sort((a,b)=>(a.order||0)-(b.order||0));
+
+  /* Build ordered list of unique categories (preserving first-appearance order) */
+  const categories=[];
+  sorted.forEach(s=>{
+    const cat=s.category||'Other';
+    if(!categories.includes(cat)) categories.push(cat);
+  });
+
+  return(
+    <section id="skills" ref={ref}>
+      <div className="section-label fade-in">Technical Skills</div>
+      <h2 className="section-title fade-in fade-in-delay-1">Tools I<br/><em style={{fontStyle:'italic',color:'var(--grey-200)'}}>master.</em></h2>
+      <div className="section-divider" style={{marginTop:'1.5rem'}}/>
+      <div className="skills-logo-grid fade-in fade-in-delay-2">
+        {categories.map(cat=>{
+          const group=sorted.filter(s=>(s.category||'Other')===cat);
+          return(
+            <React.Fragment key={cat}>
+              {/* Category heading spans full row */}
+              <div className="skill-category-heading">{cat}</div>
+              {group.map(skill=><SkillLogoCard key={skill.id} skill={skill}/>)}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* ── PDF VIEWER MODAL ── */
+function PdfViewer({src, name, onClose, allowDownload=false}){
+  const iframeRef=useRef();
+
+  /* Stop body scroll while open */
+  useEffect(()=>{
+    document.body.style.overflow='hidden';
+    return()=>{document.body.style.overflow='';};
+  },[]);
+
+  /* Trigger a real file download of the base64 data URL */
+  const handleDownload=()=>{
+    const link=document.createElement('a');
+    link.href=src;
+    link.download=name||'resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  return(
+    <div className="pdf-overlay" onClick={e=>{if(e.target===e.currentTarget)onClose();}}>
+      <div className="pdf-modal-box">
+
+        {/* Header: filename + close */}
+        <div className="pdf-modal-header">
+          <span className="pdf-modal-title">📄 {name||'Document'}</span>
+          <button className="pdf-modal-close" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+
+        {/* PDF iframe embed */}
+        <div className="pdf-embed-wrap">
+          <iframe
+            ref={iframeRef}
+            src={src+'#toolbar=0&navpanes=0&view=FitH'}
+            title={name||'PDF Document'}
+            type="application/pdf"
+          />
+        </div>
+
+        {/* Download footer — only when allowDownload=true (resume) */}
+        {allowDownload&&(
+          <div className="pdf-modal-footer">
+            <button className="pdf-download-btn" onClick={handleDownload} aria-label="Download Resume">
+              {/* Download arrow SVG icon */}
+              <span className="pdf-download-icon">
+                <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+                  <path d="M8 12L3 7h3V2h4v5h3L8 12z"/>
+                  <rect x="2" y="13" width="12" height="1.5" rx=".75"/>
+                </svg>
+              </span>
+              Download Resume
+            </button>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}
+
+/* ── 3D VIEWER MODAL ── */
+function IgesViewer({proj,onClose}){
+  const url = (proj.igesUrl||'').trim();
+  const hasUrl = url !== '';
+  const hasFile = !!proj.igesFile;
+
+  /* Detect which service and build the correct embed URL */
+  const getEmbed = rawUrl => {
+    if(!rawUrl) return null;
+    const u = rawUrl.trim();
+    const low = u.toLowerCase();
+
+    /* ── Sketchfab ─────────────────────────────────────────
+       Share links: https://sketchfab.com/3d-models/NAME-HASH
+       Embed URL:   https://sketchfab.com/models/HASH/embed   */
+    if(low.includes('sketchfab.com')){
+      /* Already an embed URL */
+      if(low.includes('/embed')) return { type:'iframe', src: u };
+      /* Extract the ID — last hyphen-separated segment of the slug */
+      const slug = u.split('/').pop().split('?')[0].split('#')[0];
+      const id   = slug.split('-').pop();           /* last segment = model ID */
+      if(id && id.length > 8){
+        return { type:'iframe', src:`https://sketchfab.com/models/${id}/embed?autostart=1&ui_theme=dark&dnt=1` };
+      }
+      /* Fallback: try replacing path prefix */
+      return { type:'iframe', src: u.replace('sketchfab.com/3d-models/','sketchfab.com/models/').replace(/\/?$/,'/embed?autostart=1&ui_theme=dark') };
+    }
+
+    /* ── Onshape ────────────────────────────────────────── */
+    if(low.includes('onshape.com')){
+      /* Convert share link to embed format */
+      const embed = u.includes('?') ? u+'&embedded=true' : u+'?embedded=true';
+      return { type:'iframe', src: embed };
+    }
+
+    /* ── 3D Viewer .net ─────────────────────────────────── 
+       Blocks iframe embedding. Open in new tab. */
+    if(low.includes('3dviewer.net')){
+      return { type:'newtab', src: u, label: 'Open in 3D Viewer' };
+    }
+
+    /* ── GrabCAD ───────────────────────────────────────── */
+    if(low.includes('grabcad.com')){
+      return { type:'newtab', src: u, label: 'Open on GrabCAD' };
+    }
+
+    /* ── Everything else — try as new tab ─────────────── */
+    return { type:'newtab', src: u, label: 'Open 3D Model' };
+  };
+
+  const embed = hasUrl ? getEmbed(url) : null;
+  const canEmbed = embed?.type === 'iframe';
+
+  /* Stop body scroll while modal open */
+  useEffect(()=>{
+    document.body.style.overflow='hidden';
+    return()=>{document.body.style.overflow='';};
+  },[]);
+
+  return(
+    <div className="viewer-overlay" onClick={e=>{if(e.target===e.currentTarget)onClose();}}>
+      <div className="viewer-box">
+        <button className="viewer-close" onClick={onClose} aria-label="Close">✕</button>
+        <div className="viewer-title">3D Model — {proj.title}</div>
+        <div className="viewer-iframe-wrap">
+          {canEmbed
+            ? <iframe
+                src={embed.src}
+                title="3D Viewer"
+                allowFullScreen
+                allow="autoplay; fullscreen; xr-spatial-tracking"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+              />
+            : <div className="iges-placeholder">
+                <div className="iges-placeholder-icon">⬡</div>
+                <div className="iges-placeholder-text">
+                  {hasUrl && embed?.type === 'newtab'
+                    ? <>
+                        <strong style={{color:'var(--grey-200)',display:'block',marginBottom:'.5rem'}}>
+                          {url.length > 55 ? url.slice(0,55)+'…' : url}
+                        </strong>
+                        <span style={{color:'var(--grey-400)',fontSize:'.8rem',display:'block',marginBottom:'1.25rem',lineHeight:1.7}}>
+                          This service doesn't allow embedding inside other websites.<br/>
+                          Click below to open your model directly.
+                        </span>
+                        <a href={url} target="_blank" rel="noopener"
+                          style={{display:'inline-block',color:'#8ea',border:'1px solid #8ea',padding:'.5rem 1.4rem',borderRadius:2,fontSize:'.78rem',letterSpacing:'.08em',textTransform:'uppercase',textDecoration:'none'}}>
+                          ↗ {embed?.label || 'Open 3D Model'}
+                        </a>
+                        <p style={{marginTop:'1.25rem',fontSize:'.72rem',color:'var(--grey-600)',lineHeight:1.6}}>
+                          For embedded 3D viewing, use <strong style={{color:'var(--grey-400)'}}>Sketchfab</strong> (free) or <strong style={{color:'var(--grey-400)'}}>Onshape</strong> share links.
+                        </p>
+                      </>
+                    : hasFile
+                      ? <>
+                          <strong style={{color:'var(--grey-200)',display:'block',marginBottom:'.5rem'}}>{proj.igesName}</strong>
+                          <span style={{color:'var(--grey-400)',fontSize:'.8rem',display:'block',marginBottom:'1rem',lineHeight:1.7}}>
+                            IGES/STEP files can't render in-browser directly.<br/>
+                            For in-browser 3D viewing, upload to{' '}
+                            <a href="https://sketchfab.com" target="_blank" rel="noopener" style={{color:'#8ea'}}>Sketchfab</a>{' '}
+                            (free) and paste the share link in Admin → Projects → 3D Model URL.
+                          </span>
+                          <a href={proj.igesFile} download={proj.igesName}
+                            style={{display:'inline-block',color:'#8ea',border:'1px solid #8ea',padding:'.5rem 1.25rem',borderRadius:2,fontSize:'.78rem',letterSpacing:'.08em',textTransform:'uppercase',textDecoration:'none'}}>
+                            ⬇ Download IGES File
+                          </a>
+                        </>
+                      : <span style={{color:'var(--grey-600)',lineHeight:1.7}}>
+                          No 3D file or URL added yet.<br/>
+                          Upload an IGES/STEP file or paste a Sketchfab / Onshape share URL in the Admin Panel.
+                        </span>
+                  }
+                </div>
+              </div>
+          }
+        </div>
+        <div style={{marginTop:'.85rem',fontSize:'.72rem',color:'var(--grey-600)',lineHeight:1.6}}>
+          <strong style={{color:'var(--grey-400)'}}>Supports embedded viewing:</strong> Sketchfab, Onshape.{' '}
+          GrabCAD &amp; 3dviewer.net links open in a new tab (they block iframe embedding).
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── PROJECTS ── */
+function Projects({data}){
+  const[viewer,setViewer]=useState(null);
+  const[pdfView,setPdfView]=useState(null);
+  const ref=useRef();useFadeIn(ref);
+  return(
+    <section id="projects" ref={ref}>
+      <div className="projects-header">
+        <div>
+          <div className="section-label fade-in">Selected Work</div>
+          <h2 className="section-title fade-in fade-in-delay-1">Projects<br/><em style={{fontStyle:'italic',color:'var(--grey-200)'}}>& builds.</em></h2>
+        </div>
+      </div>
+      <div className="section-divider"/>
+      <div className="projects-grid fade-in fade-in-delay-3">
+        {data.projects.map((proj,i)=>(
+          <div className="project-card" key={proj.id}>
+            <div className="project-img-wrap">
+              {proj.image
+                ?<img src={proj.image} alt={proj.title} className="project-img"/>
+                :<div className="project-img-placeholder"><span>◈</span><span style={{fontSize:'.7rem',letterSpacing:'.08em',textTransform:'uppercase'}}>No Preview</span></div>
+              }
+            </div>
+            <div className="project-body">
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'.6rem',flexWrap:'wrap',gap:'.4rem'}}>
+                <div className="project-num">{String(i+1).padStart(2,'0')} / {String(data.projects.length).padStart(2,'0')}</div>
+                {proj.filter&&proj.filter.trim()&&(
+                  <span style={{fontSize:'.62rem',letterSpacing:'.1em',textTransform:'uppercase',color:'var(--grey-600)',border:'1px solid var(--grey-800)',padding:'.15rem .55rem',borderRadius:2}}>{proj.filter}</span>
+                )}
+              </div>
+              <div className="project-title">{proj.title}</div>
+              <div className="project-desc">{proj.description}</div>
+              <div className="project-stack">{proj.stack.map(s=><span key={s} className="stack-tag">{s}</span>)}</div>
+            </div>
+            <div className="project-footer">
+              {proj.liveUrl&&proj.liveUrl.trim()&&<a href={proj.liveUrl} target="_blank" rel="noopener" className="project-link">↗ Live</a>}
+              {proj.githubUrl&&proj.githubUrl.trim()&&<a href={proj.githubUrl} target="_blank" rel="noopener" className="project-link">⌥ Repo</a>}
+              {proj.reportFile&&(
+                <button
+                  className={`project-link ${proj.reportName?.toLowerCase().endsWith('.pdf')?'pdf-link':'doc-link'}`}
+                  onClick={()=>setPdfView({src:proj.reportFile,name:proj.reportName||'Report'})}
+                >
+                  {proj.reportName?.toLowerCase().endsWith('.pdf')?'📄 View Report':'📄 View Doc'}
+                </button>
+              )}
+              {(proj.igesFile||proj.igesUrl)&&<button className="project-link iges-link" onClick={()=>setViewer(proj)}>⬡ 3D View</button>}
+            </div>
+          </div>
+        ))}
+      </div>
+      {viewer&&<IgesViewer proj={viewer} onClose={()=>setViewer(null)}/>}
+      {pdfView&&<PdfViewer src={pdfView.src} name={pdfView.name} onClose={()=>setPdfView(null)}/>}
+    </section>
+  );
+}
+
+/* ── EXPERIENCE ── */
+function Experience({data}){
+  const ref=useRef();useFadeIn(ref);
+  return(
+    <section id="experience" ref={ref}>
+      <div className="section-label fade-in">Experience</div>
+      <h2 className="section-title fade-in fade-in-delay-1">Where I've<br/><em style={{fontStyle:'italic',color:'var(--grey-200)'}}>grown.</em></h2>
+      <div className="section-divider" style={{marginTop:'1.5rem'}}/>
+      <div className="experience-list">
+        {data.experience.map((exp,i)=>(
+          <div className="exp-item fade-in" key={exp.id} style={{transitionDelay:`${i*.1}s`}}>
+            <div><div className="exp-duration">{exp.from} — {exp.to}</div></div>
+            <div>
+              <div className="exp-role">{exp.role}</div>
+              <div className="exp-company">{exp.company}</div>
+              <div className="exp-responsibilities">{exp.responsibilities}</div>
+              <div className="exp-skills-gained">{exp.skills.map(s=><span key={s} className="stack-tag">{s}</span>)}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ── EDUCATION ── */
+const TYPE_COLOR={Schooling:'var(--grey-600)',Undergraduate:'var(--grey-400)',Postgraduate:'var(--grey-400)',Other:'var(--grey-600)'};
+function Education({data}){
+  const ref=useRef();useFadeIn(ref);
+  return(
+    <section id="education" ref={ref}>
+      <div className="section-label fade-in">Education</div>
+      <h2 className="section-title fade-in fade-in-delay-1">Academic<br/><em style={{fontStyle:'italic',color:'var(--grey-200)'}}>journey.</em></h2>
+      <div className="section-divider" style={{marginTop:'1.5rem'}}/>
+      <div className="edu-timeline">
+        {data.education.map((edu,i)=>(
+          <div className="edu-item fade-in" key={edu.id} style={{transitionDelay:`${i*.12}s`}}>
+            <div>
+              <div className="edu-type-badge" style={{color:TYPE_COLOR[edu.type]||'var(--grey-600)'}}>{edu.type}</div>
+              <div className="edu-years">{edu.from} — {edu.to}</div>
+            </div>
+            <div>
+              <div className="edu-degree">{edu.degree}{edu.honors&&<span className="edu-honors-badge">{edu.honors}</span>}</div>
+              <div className="edu-institute">{edu.college}</div>
+              <ul className="edu-achievements">{edu.achievements.map((a,j)=><li key={j} className="edu-achievement">{a}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ── CERTIFICATIONS — cover image + PDF viewer ── */
+function Certifications({data}){
+  const ref=useRef();useFadeIn(ref);
+  const[pdfView,setPdfView]=useState(null);
+
+  const handleClick=c=>{
+    if(c.pdfFile) setPdfView({src:c.pdfFile, name:c.pdfName||c.name+'.pdf'});
+  };
+
+  return(
+    <section id="certifications" ref={ref}>
+      <div className="section-label fade-in">Certifications & Achievements</div>
+      <h2 className="section-title fade-in fade-in-delay-1">Recognition<br/><em style={{fontStyle:'italic',color:'var(--grey-200)'}}>& credentials.</em></h2>
+      <div className="section-divider" style={{marginTop:'1.5rem'}}/>
+      <div className="cert-grid fade-in fade-in-delay-2">
+        {data.certifications.map(c=>{
+          const isClickable = !!c.pdfFile;
+          return(
+            <div
+              key={c.id}
+              className={`cert-card${isClickable?' clickable':''}`}
+              onClick={()=>handleClick(c)}
+            >
+              {/* ── Top area: cover image OR pdf icon ── */}
+              <div className="cert-top">
+                {c.coverImage
+                  ? <img src={c.coverImage} alt={c.name} className="cert-cover-img"/>
+                  : <>
+                      <span className="cert-pdf-icon" style={{opacity:c.pdfFile?1:.3}}>📄</span>
+                      <span className="cert-pdf-status" style={{color:c.pdfFile?'var(--grey-200)':'var(--grey-600)'}}>
+                        {c.pdfFile?'PDF Ready':'No image or PDF'}
+                      </span>
+                      {!c.pdfFile&&<span className="cert-pdf-hint">Upload via Admin panel</span>}
+                    </>
+                }
+                {/* Hover overlay — only shown when PDF available */}
+                {isClickable&&(
+                  <div className="cert-top-overlay">↗ View Certificate</div>
+                )}
+              </div>
+
+              {/* ── Card body ── */}
+              <div className="cert-body">
+                <div className="cert-name">{c.name}</div>
+                <div className="cert-issuer">{c.issuer}</div>
+                <div className="cert-date">{c.date}</div>
+                {isClickable&&(
+                  <div style={{fontSize:'.66rem',color:'var(--grey-600)',marginTop:'.4rem',letterSpacing:'.04em'}}>
+                    Click to view certificate
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {pdfView&&<PdfViewer src={pdfView.src} name={pdfView.name} onClose={()=>setPdfView(null)}/>}
+    </section>
+  );
+}
+
+/* ── CONTACT ── */
+/* ── CONTACT — centred, no form ── */
+function Contact({data}){
+  const ref=useRef();useFadeIn(ref);
+  return(
+    <section id="contact" ref={ref}>
+      <div className="section-label fade-in">Get in Touch</div>
+      <div style={{display:'flex',flexDirection:'column',alignItems:'center',textAlign:'center'}}>
+        <h2 className="contact-big-text fade-in fade-in-delay-1">
+          Let's build<br/>something<br/><em>together.</em>
+        </h2>
+        <div className="contact-info fade-in fade-in-delay-2">
+          {data.home.email&&(
+            <div className="contact-info-item">
+              <span className="contact-info-label">Email</span>
+              <a href={`mailto:${data.home.email}`} className="contact-info-val">{data.home.email}</a>
+            </div>
+          )}
+          {data.home.phone&&(
+            <div className="contact-info-item">
+              <span className="contact-info-label">Phone</span>
+              <span className="contact-info-val">{data.home.phone}</span>
+            </div>
+          )}
+          {data.home.linkedIn&&data.home.linkedIn!=='https://linkedin.com'&&(
+            <div className="contact-info-item">
+              <span className="contact-info-label">LinkedIn</span>
+              <a href={data.home.linkedIn} target="_blank" rel="noopener" className="contact-info-val">View Profile →</a>
+            </div>
+          )}
+          {data.home.github&&data.home.github!=='https://github.com'&&(
+            <div className="contact-info-item">
+              <span className="contact-info-label">GitHub</span>
+              <a href={data.home.github} target="_blank" rel="noopener" className="contact-info-val">View Profile →</a>
+            </div>
+          )}
+        </div>
+        <div style={{display:'flex',gap:'1rem',marginTop:'2rem',flexWrap:'wrap',justifyContent:'center'}} className="fade-in fade-in-delay-3">
+          {data.home.email&&(
+            <a href={`mailto:${data.home.email}`} className="btn-primary">📬 Email Me</a>
+          )}
+          {data.home.linkedIn&&data.home.linkedIn!=='https://linkedin.com'&&(
+            <a href={data.home.linkedIn} target="_blank" rel="noopener" className="btn-outline">LinkedIn →</a>
+          )}
+          {data.home.github&&data.home.github!=='https://github.com'&&(
+            <a href={data.home.github} target="_blank" rel="noopener" className="btn-outline">GitHub →</a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── FOOTER ── */
+function Footer({data}){
+  return(
+    <footer>
+      <div className="footer-copy">© {new Date().getFullYear()} {data.home.name}. All rights reserved.</div>
+      <div className="footer-links">
+        <a href={data.home.linkedIn} target="_blank" rel="noopener" className="footer-link">LinkedIn</a>
+        <a href={data.home.github} target="_blank" rel="noopener" className="footer-link">GitHub</a>
+        <a href={`mailto:${data.home.email}`} className="footer-link">Email</a>
+      </div>
+    </footer>
+  );
+}
+
+/* ── STACK TAG EDITOR — add/delete individual tags ── */
+function StackTagEditor({tags,onChange}){
+  const[input,setInput]=useState('');
+  const add=()=>{
+    const val=input.trim();
+    if(!val)return;
+    if(!tags.includes(val))onChange([...tags,val]);
+    setInput('');
+  };
+  const remove=t=>onChange(tags.filter(x=>x!==t));
+  const onKey=e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();add();}};
+  return(
+    <div>
+      <div style={{display:'flex',flexWrap:'wrap',gap:'.4rem',marginBottom:'.5rem'}}>
+        {tags.map(t=>(
+          <span key={t} style={{display:'inline-flex',alignItems:'center',gap:'.3rem',background:'var(--grey-600)',color:'var(--grey-200)',fontSize:'.72rem',letterSpacing:'.05em',padding:'.2rem .55rem',borderRadius:2}}>
+            {t}
+            <button onClick={()=>remove(t)} style={{background:'none',border:'none',color:'var(--grey-400)',cursor:'pointer',fontSize:'.8rem',lineHeight:1,padding:0,display:'flex',alignItems:'center'}} title="Remove">✕</button>
+          </span>
+        ))}
+        {tags.length===0&&<span style={{fontSize:'.72rem',color:'var(--grey-600)'}}>No tags yet — type below and press Enter or Add</span>}
+      </div>
+      <div style={{display:'flex',gap:'.5rem'}}>
+        <input
+          className="admin-input"
+          value={input}
+          onChange={e=>setInput(e.target.value)}
+          onKeyDown={onKey}
+          placeholder="Type a tag and press Enter…"
+          style={{flex:1,fontSize:'.82rem',padding:'.45rem .7rem'}}
+        />
+        <button className="admin-add-btn" onClick={add} style={{whiteSpace:'nowrap'}}>+ Add</button>
+      </div>
+    </div>
+  );
+}
+
+/* ── EMAILJS SETUP COMPONENT ── */
+/* ── SUPABASE SETUP COMPONENT ── */
+function FirebaseSetup({syncStatus}){
+  const[testing,setTesting]=useState(false);
+  const[testResult,setTestResult]=useState(null);
+
+  const handleTest=async()=>{
+    setTesting(true);setTestResult(null);
+    const r=await testFirebaseConnection();
+    setTestResult(r);
+    setTesting(false);
+  };
+
+  return(
+    <div className="sb-setup">
+      <div className="sb-setup-title">Firebase Connection</div>
+      <div className="sb-setup-sub">
+        Your portfolio is connected to <strong style={{color:'var(--grey-200)'}}>Firebase Firestore</strong> (free plan).
+        Every change you save in this admin panel is instantly visible to anyone who visits your portfolio link.
+      </div>
+
+      {/* Live sync status */}
+      <div className={`sb-status-bar ${syncStatus==='synced'?'ok':syncStatus==='error'?'err':'info'}`} style={{marginBottom:'1.5rem'}}>
+        <span className={`sync-dot ${syncStatus}`}/>
+        {syncStatus==='synced' && '✓ Connected to Firebase — changes sync instantly to all visitors.'}
+        {syncStatus==='syncing'&& 'Connecting to Firebase…'}
+        {syncStatus==='error'  && '✗ Sync failed — check your internet connection and try saving again.'}
+        {syncStatus==='local'  && 'Loading data…'}
+      </div>
+
+      {/* Test button */}
+      <div className="sb-step">
+        <div className="sb-step-title">Test Connection</div>
+        <div className="sb-step-desc">Click below to verify your Firebase connection is working properly.</div>
+        {testResult&&(
+          <div className={`sb-status-bar ${testResult.ok?'ok':'err'}`} style={{marginBottom:'.75rem'}}>
+            {testResult.ok?'✓':'✗'} {testResult.msg}
+          </div>
+        )}
+        <button className="admin-add-btn" onClick={handleTest} disabled={testing}>
+          {testing?'Testing…':'Test Firebase Connection'}
+        </button>
+      </div>
+
+      {/* How it works */}
+      <div style={{marginTop:'1.5rem',padding:'1rem',background:'rgba(255,255,255,.03)',border:'1px solid var(--grey-800)',borderRadius:2}}>
+        <div style={{fontSize:'.75rem',fontWeight:500,color:'var(--grey-400)',marginBottom:'.75rem',letterSpacing:'.08em',textTransform:'uppercase'}}>How sharing works</div>
+        <div style={{fontSize:'.8rem',color:'var(--grey-600)',lineHeight:2}}>
+          1. Make any changes in the admin panel.<br/>
+          2. Click <strong style={{color:'var(--grey-400)'}}>Save All Changes</strong> at the bottom.<br/>
+          3. Changes are instantly saved to Firebase and visible to <strong style={{color:'var(--grey-400)'}}>everyone</strong> who opens your portfolio — in any browser, any device.<br/>
+          4. No need to redeploy or re-upload the file.
+        </div>
+      </div>
+
+      {/* Firebase project info */}
+      <div style={{marginTop:'1rem',padding:'1rem',background:'rgba(255,255,255,.03)',border:'1px solid var(--grey-800)',borderRadius:2}}>
+        <div style={{fontSize:'.75rem',fontWeight:500,color:'var(--grey-400)',marginBottom:'.5rem',letterSpacing:'.08em',textTransform:'uppercase'}}>Firebase Project</div>
+        <div style={{fontSize:'.8rem',color:'var(--grey-600)',lineHeight:1.8,fontFamily:'monospace'}}>
+          Project: siva-portfolio-77d51<br/>
+          Database: Firestore (free Spark plan)<br/>
+          Storage: Firestore chunked blobs (no paid plan needed)
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════
+   ADMIN PANEL — secure, always re-auth
+════════════════════════════════════ */
+function AdminPanel({data,onSave,onClose,syncStatus}){
+  /* Google Auth state — auto-bypass in TEST_MODE */
+  const[authed,setAuthed]   = useState(TEST_MODE); /* true immediately in test mode */
+  const[authLoading,setAuthLoading] = useState(false);
+  const[authError,setAuthError]     = useState('');
+  const[userEmail,setUserEmail]     = useState(TEST_MODE?'test-mode-local':'');
+  const[tab,setTab]         = useState('home');
+  const[local,setLocal]     = useState(()=>JSON.parse(JSON.stringify(data)));
+
+  /* Sign in with Google — only allow ADMIN_EMAIL */
+  const handleGoogleSignIn = async()=>{
+    setAuthLoading(true);
+    setAuthError('');
+    const user = await signInWithGoogle();
+    if(!user){
+      setAuthError('Sign-in was cancelled or failed. Please try again.');
+      setAuthLoading(false);
+      return;
+    }
+    if(user.email !== ADMIN_EMAIL){
+      await signOut();
+      setAuthError(`Only admin can access.`);
+      setAuthLoading(false);
+      return;
+    }
+    setUserEmail(user.email);
+    setAuthed(true);
+    setAuthLoading(false);
+  };
+
+  /* Sign out and close */
+  const handleClose = async()=>{
+    if(!TEST_MODE) await signOut();
+    setAuthed(false);
+    setUserEmail('');
+    onClose();
+  };
+
+  const save=()=>{onSave(local);showToast('Changes saved!');};
+
+  const setHome=(k,v)=>setLocal(d=>({...d,home:{...d.home,[k]:v}}));
+  const setAbout=(k,v)=>setLocal(d=>({...d,about:{...d.about,[k]:v}}));
+
+  /* ── Upload state ── */
+  const[uploading,setUploading]=useState(false);
+
+  /* ── Universal file picker ──
+     Files are stored as base64 in Firestore (chunked automatically).
+     No paid storage plan needed — works on Firebase free tier. */
+  const pickAndUpload=async(inputId)=>{
+    const r=await pickFile(inputId);
+    if(!r) return null;
+    return {url:r.dataUrl, name:r.name};
+  };
+
+  /* Profile */
+  const pickProfile=async()=>{
+    const r=await pickAndUpload('fi-profile');
+    if(r)setLocal(d=>({...d,home:{...d.home,profileImage:r.url}}));
+  };
+
+  /* Resume PDF */
+  const pickResume=async()=>{
+    const r=await pickAndUpload('fi-resume');
+    if(r)setLocal(d=>({...d,home:{...d.home,resumeFile:r.url,resumeName:r.name}}));
+  };
+
+  /* Skills */
+  const addSkill=()=>setLocal(d=>({...d,skills:[...d.skills,{id:Date.now(),order:d.skills.length+1,category:'Other',name:'New Skill',image:null}]}));
+  const updSkill=(id,k,v)=>setLocal(d=>({...d,skills:d.skills.map(s=>s.id===id?{...s,[k]:v}:s)}));
+  const delSkill=id=>setLocal(d=>({...d,skills:d.skills.filter(s=>s.id!==id)}));
+  const pickSkillImg=async id=>{
+    const r=await pickAndUpload('fi-skill-img');
+    if(r) updSkill(id,'image',r.url);
+  };
+
+  /* Projects */
+  const addProj=()=>setLocal(d=>({...d,projects:[...d.projects,{id:Date.now(),title:'New Project',description:'',stack:[],liveUrl:'',githubUrl:'',image:null,reportFile:null,reportName:'',igesFile:null,igesName:'',igesUrl:'',filter:'CAD'}]}));
+  const updProj=(id,k,v)=>setLocal(d=>({...d,projects:d.projects.map(p=>p.id===id?{...p,[k]:v}:p)}));
+  const delProj=id=>setLocal(d=>({...d,projects:d.projects.filter(p=>p.id!==id)}));
+
+  const pickProjImg=async id=>{
+    const r=await pickAndUpload('fi-proj-img');
+    if(r)updProj(id,'image',r.url);
+  };
+  const pickReport=async id=>{
+    const r=await pickAndUpload('fi-proj-pdf');
+    if(r){updProj(id,'reportFile',r.url);updProj(id,'reportName',r.name);}
+  };
+  const pickIges=async id=>{
+    const r=await pickAndUpload('fi-proj-iges');
+    if(r){updProj(id,'igesFile',r.url);updProj(id,'igesName',r.name);}
+  };
+
+  /* Experience */
+  const addExp=()=>setLocal(d=>({...d,experience:[...d.experience,{id:Date.now(),role:'Role',company:'Company',from:'2024',to:'2024',responsibilities:'',skills:[]}]}));
+  const updExp=(id,k,v)=>setLocal(d=>({...d,experience:d.experience.map(e=>e.id===id?{...e,[k]:v}:e)}));
+  const delExp=id=>setLocal(d=>({...d,experience:d.experience.filter(e=>e.id!==id)}));
+
+  /* Education */
+  const addEdu=()=>setLocal(d=>({...d,education:[...d.education,{id:Date.now(),type:'Undergraduate',degree:'Degree Name',honors:'',college:'Institution',from:'2024',to:'2026',achievements:[]}]}));
+  const updEdu=(id,k,v)=>setLocal(d=>({...d,education:d.education.map(e=>e.id===id?{...e,[k]:v}:e)}));
+  const delEdu=id=>setLocal(d=>({...d,education:d.education.filter(e=>e.id!==id)}));
+
+  /* Certifications — PDF + cover image */
+  const addCert=()=>setLocal(d=>({...d,certifications:[...d.certifications,{id:Date.now(),name:'Certification',issuer:'Issuer',date:'2024',pdfFile:null,pdfName:'',coverImage:null}]}));
+  const updCert=(id,k,v)=>setLocal(d=>({...d,certifications:d.certifications.map(c=>c.id===id?{...c,[k]:v}:c)}));
+  const delCert=id=>setLocal(d=>({...d,certifications:d.certifications.filter(c=>c.id!==id)}));
+  const pickCertPdf=async id=>{
+    const r=await pickAndUpload('fi-cert-pdf');
+    if(r){updCert(id,'pdfFile',r.url);updCert(id,'pdfName',r.name);}
+  };
+  const pickCertImg=async id=>{
+    const r=await pickAndUpload('fi-cert-img');
+    if(r) updCert(id,'coverImage',r.url);
+  };
+
+  const TABS=['home','about','skills','projects','experience','education','certifications','database'];
+
+  return(
+    <div className="admin-overlay" onClick={e=>{if(e.target===e.currentTarget)handleClose();}}>
+      <div className="admin-modal">
+        <button className="admin-close" style={{position:'absolute',top:'1.5rem',right:'1.5rem',background:'none',border:'none',color:'var(--grey-400)',fontSize:'1.25rem',cursor:'pointer',lineHeight:1}} onClick={()=>{if(!authed)onClose();}}>✕</button>
+
+        {!authed?(
+          /* ─── GOOGLE SIGN-IN SCREEN ─── */
+          <div style={{display:'flex',flexDirection:'column',gap:'1.25rem',maxWidth:'360px',margin:'0 auto',paddingTop:'1rem',alignItems:'center'}}>
+            <div style={{fontSize:'2rem',lineHeight:1}}>🔐</div>
+            <h2 style={{fontFamily:'var(--font-display)',fontSize:'1.75rem',fontWeight:400,textAlign:'center'}}>Admin Access</h2>
+            <p style={{color:'var(--grey-400)',fontSize:'.875rem',textAlign:'center',lineHeight:1.7}}>
+              Sign in with your Google account to access the admin panel.<br/>
+              <span style={{fontSize:'.78rem',color:'var(--grey-600)'}}>Only authorised accounts can log in.</span>
+            </p>
+
+            {authError&&(
+              <div className="google-blocked">
+                🚫 {authError}
+              </div>
+            )}
+
+            <button
+              className="google-signin-btn"
+              onClick={handleGoogleSignIn}
+              disabled={authLoading}
+            >
+              {authLoading
+                ? <span style={{display:'inline-flex',alignItems:'center',gap:'.5rem'}}>
+                    <span style={{display:'inline-block',width:16,height:16,border:'2px solid #ccc',borderTopColor:'#666',borderRadius:'50%',animation:'spin .7s linear infinite'}}/>
+                    Signing in…
+                  </span>
+                : <>
+                    {/* Google G logo */}
+                    <svg width="18" height="18" viewBox="0 0 18 18">
+                      <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/>
+                      <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
+                      <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.548 0 9s.348 2.825.957 4.039l3.007-2.332z"/>
+                      <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
+                    </svg>
+                    Sign in with Google
+                  </>
+              }
+            </button>
+
+                        <p style={{fontSize:'.72rem',color:'var(--grey-600)',textAlign:'center',lineHeight:1.7}}>
+              Only admin can access.
+            </p>
+          </div>
+        ):(
+          /* ─── ADMIN CONTENT ─── */
+          <>
+            <h2>Admin Panel</h2>
+            {TEST_MODE&&(
+              <div style={{background:'rgba(255,183,0,.12)',border:'1px solid rgba(255,183,0,.4)',borderRadius:2,padding:'.6rem 1rem',marginBottom:'1rem',fontSize:'.78rem',color:'#ffb300',display:'flex',alignItems:'center',gap:'.5rem',flexWrap:'wrap'}}>
+                ⚠ <strong>TEST MODE ON</strong> — Google Auth bypassed. Change <code style={{background:'rgba(255,255,255,.08)',padding:'.1rem .35rem',borderRadius:2}}>TEST_MODE = false</code> before deploying.
+              </div>
+            )}
+            <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:'.75rem',marginBottom:'.25rem'}}>
+              <div style={{display:'flex',alignItems:'center',gap:'1.5rem',flexWrap:'wrap'}}>
+                <p className="admin-subtitle" style={{marginBottom:0}}>Sivakumar Portfolio — Edit all sections.</p>
+                <span style={{display:'inline-flex',alignItems:'center',fontSize:'.72rem',letterSpacing:'.08em',textTransform:'uppercase',color:
+                  syncStatus==='synced'?'#81c784':
+                  syncStatus==='syncing'?'#ffb74d':
+                  syncStatus==='error'?'#ef9a9a':'var(--grey-600)'}}>
+                  <span className={`sync-dot ${syncStatus}`}/>
+                  {syncStatus==='synced'?'Firebase synced':
+                   syncStatus==='syncing'?'Syncing…':
+                   syncStatus==='error'?'Sync error — check connection':
+                   'Offline'}
+                </span>
+              </div>
+              {/* Signed-in user + sign out */}
+              <div style={{display:'flex',alignItems:'center',gap:'.75rem',flexShrink:0}}>
+                <span style={{fontSize:'.72rem',color:'var(--grey-600)'}}>
+                  Signed in as <strong style={{color:'var(--grey-400)'}}>{userEmail}</strong>
+                </span>
+                <button
+                  onClick={handleClose}
+                  style={{fontSize:'.7rem',letterSpacing:'.06em',textTransform:'uppercase',color:'#f88',border:'1px solid rgba(255,136,136,.3)',borderRadius:2,padding:'.3rem .7rem',background:'none',cursor:'pointer',fontFamily:'inherit'}}
+                >
+                  Sign Out
+                </button>
+              </div>
+            </div>
+
+            <div className="admin-tabs">
+              {TABS.map(t=><button key={t} className={`admin-tab${tab===t?' active':''}`} onClick={()=>setTab(t)}>{t.charAt(0).toUpperCase()+t.slice(1)}</button>)}
+            </div>
+
+            {uploading&&(
+              <div className="sb-status-bar info" style={{marginBottom:'1.25rem'}}>
+                <span className="sync-dot syncing"/> Uploading file to cloud storage…
+              </div>
+            )}
+
+            {/* ── HOME ── */}
+            {tab==='home'&&(
+              <div>
+                <div className="admin-field">
+                  <label className="admin-label">Profile Photo</label>
+                  <div style={{display:'flex',alignItems:'flex-start',gap:'1rem',flexWrap:'wrap'}}>
+                    {local.home.profileImage?<img src={local.home.profileImage} className="admin-profile-preview" alt="Profile"/>:<div className="admin-profile-ph">No Photo</div>}
+                    <div style={{display:'flex',flexDirection:'column',gap:'.5rem',paddingTop:'.25rem'}}>
+                      <button className="admin-add-btn" onClick={pickProfile}>↑ Upload Photo</button>
+                      {local.home.profileImage&&<button className="admin-danger-btn" onClick={()=>setLocal(d=>({...d,home:{...d.home,profileImage:null}}))}>Remove</button>}
+                    </div>
+                  </div>
+                </div>
+                <div className="admin-2col">
+                  <div className="admin-field"><label className="admin-label">First Name</label><input className="admin-input" value={local.home.name} onChange={e=>setHome('name',e.target.value)}/></div>
+                  <div className="admin-field"><label className="admin-label">Last Name (italic)</label><input className="admin-input" value={local.home.nameSuffix} onChange={e=>setHome('nameSuffix',e.target.value)}/></div>
+                  <div className="admin-field"><label className="admin-label">Role 1</label><input className="admin-input" value={local.home.role} onChange={e=>setHome('role',e.target.value)}/></div>
+                  <div className="admin-field"><label className="admin-label">Role 2</label><input className="admin-input" value={local.home.roleAlt} onChange={e=>setHome('roleAlt',e.target.value)}/></div>
+                  <div className="admin-field"><label className="admin-label">Role 3</label><input className="admin-input" value={local.home.roleAlt2} onChange={e=>setHome('roleAlt2',e.target.value)}/></div>
+                </div>
+                <div className="admin-field"><label className="admin-label">Introduction</label><textarea className="admin-textarea" value={local.home.intro} onChange={e=>setHome('intro',e.target.value)}/></div>
+                <div className="admin-2col">
+                  <div className="admin-field"><label className="admin-label">Email</label><input className="admin-input" value={local.home.email} onChange={e=>setHome('email',e.target.value)}/></div>
+                  <div className="admin-field"><label className="admin-label">Phone</label><input className="admin-input" value={local.home.phone} onChange={e=>setHome('phone',e.target.value)}/></div>
+                  <div className="admin-field"><label className="admin-label">LinkedIn URL</label><input className="admin-input" value={local.home.linkedIn} onChange={e=>setHome('linkedIn',e.target.value)}/></div>
+                  <div className="admin-field"><label className="admin-label">GitHub URL</label><input className="admin-input" value={local.home.github} onChange={e=>setHome('github',e.target.value)}/></div>
+                </div>
+                <div className="admin-field">
+                  <label className="admin-label">Resume PDF</label>
+                  <div style={{display:'flex',alignItems:'center',gap:'1rem',flexWrap:'wrap'}}>
+                    <button className="admin-add-btn" onClick={pickResume}>↑ Upload Resume PDF</button>
+                    {local.home.resumeFile&&(
+                      <>
+                        <span style={{fontSize:'.78rem',color:'var(--grey-400)'}}>{local.home.resumeName||'resume.pdf'} ✓</span>
+                        <button className="admin-danger-btn" style={{fontSize:'.72rem',padding:'.35rem .7rem'}} onClick={()=>setLocal(d=>({...d,home:{...d.home,resumeFile:null,resumeName:''}}))}>Remove PDF</button>
+                      </>
+                    )}
+                  </div>
+                  {!local.home.resumeFile&&<p className="admin-hint" style={{marginTop:'.4rem'}}>No resume uploaded yet. The Resume button on the homepage will be greyed out until a PDF is uploaded.</p>}
+                </div>
+              </div>
+            )}
+
+            {/* ── ABOUT ── */}
+            {tab==='about'&&(
+              <div>
+                <div className="admin-field"><label className="admin-label">Bio Paragraph 1</label><textarea className="admin-textarea" value={local.about.bio1} onChange={e=>setAbout('bio1',e.target.value)}/></div>
+                <div className="admin-field"><label className="admin-label">Bio Paragraph 2</label><textarea className="admin-textarea" value={local.about.bio2} onChange={e=>setAbout('bio2',e.target.value)}/></div>
+                <div className="admin-field"><label className="admin-label">Bio Paragraph 3 / Goal</label><textarea className="admin-textarea" value={local.about.bio3} onChange={e=>setAbout('bio3',e.target.value)}/></div>
+                <div className="admin-2col">
+                  <div className="admin-field"><label className="admin-label">Projects Count</label><input className="admin-input" value={local.about.projectsBuilt} onChange={e=>setAbout('projectsBuilt',e.target.value)}/></div>
+                  <div className="admin-field"><label className="admin-label">Certifications Count</label><input className="admin-input" value={local.about.certifications} onChange={e=>setAbout('certifications',e.target.value)}/></div>
+                </div>
+                <div className="admin-field"><label className="admin-label">Interest Tags (comma-separated)</label><input className="admin-input" value={local.about.interests.join(', ')} onChange={e=>setAbout('interests',e.target.value.split(',').map(s=>s.trim()).filter(Boolean))}/></div>
+              </div>
+            )}
+
+            {/* ── SKILLS ── */}
+            {tab==='skills'&&(
+              <div>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'1.25rem',flexWrap:'wrap',gap:'.5rem'}}>
+                  <p className="admin-hint">
+                    Each skill has an <strong style={{color:'var(--grey-400)'}}>Order #</strong> (controls position) and a <strong style={{color:'var(--grey-400)'}}>Category</strong> (controls grouping).
+                    Skills are displayed sorted by Order #, grouped under their Category.
+                  </p>
+                  <button className="admin-add-btn" onClick={addSkill}>+ Add Skill</button>
+                </div>
+
+                {/* Admin list — sorted by order for clarity */}
+                <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))',gap:'1rem'}}>
+                  {[...local.skills].sort((a,b)=>(a.order||0)-(b.order||0)).map(s=>(
+                    <div key={s.id} style={{border:'1px solid var(--grey-600)',borderRadius:3,overflow:'hidden',background:'var(--black)'}}>
+
+                      {/* Image preview — click to upload */}
+                      <div
+                        onClick={()=>pickSkillImg(s.id)}
+                        title="Click to upload image"
+                        style={{width:'100%',aspectRatio:'1/1',background:'var(--grey-800)',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',position:'relative',overflow:'hidden'}}
+                      >
+                        {s.image
+                          ?<>
+                            <img src={s.image} alt={s.name} style={{width:'100%',height:'100%',objectFit:'cover'}}/>
+                            <div style={{position:'absolute',inset:0,background:'rgba(0,0,0,0)',display:'flex',alignItems:'center',justifyContent:'center',transition:'background .2s'}}
+                              onMouseEnter={e=>e.currentTarget.style.background='rgba(0,0,0,.45)'}
+                              onMouseLeave={e=>e.currentTarget.style.background='rgba(0,0,0,0)'}
+                            >
+                              <span style={{color:'var(--white)',fontSize:'.75rem',letterSpacing:'.08em',textTransform:'uppercase',opacity:0,transition:'opacity .2s'}}
+                                onMouseEnter={e=>{e.currentTarget.style.opacity=1;e.currentTarget.parentElement.style.background='rgba(0,0,0,.45)';}}
+                                onMouseLeave={e=>{e.currentTarget.style.opacity=0;e.currentTarget.parentElement.style.background='rgba(0,0,0,0)';}}
+                              >↑ Change</span>
+                            </div>
+                          </>
+                          :<div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'.4rem',color:'var(--grey-600)'}}>
+                            <span style={{fontSize:'1.6rem'}}>⊕</span>
+                            <span style={{fontSize:'.65rem',letterSpacing:'.08em',textTransform:'uppercase'}}>Upload Image</span>
+                          </div>
+                        }
+                        {/* Order badge overlay */}
+                        <span style={{position:'absolute',top:'.3rem',left:'.3rem',fontSize:'.6rem',color:'var(--grey-400)',letterSpacing:'.08em',background:'rgba(0,0,0,.55)',padding:'.1rem .35rem',borderRadius:2}}>
+                          #{s.order||'?'}
+                        </span>
+                      </div>
+
+                      {/* Fields */}
+                      <div style={{padding:'.65rem .75rem',display:'flex',flexDirection:'column',gap:'.45rem'}}>
+                        {/* Order + Category on same row */}
+                        <div style={{display:'grid',gridTemplateColumns:'60px 1fr',gap:'.4rem'}}>
+                          <div>
+                            <label className="admin-label" style={{fontSize:'.6rem',marginBottom:'.2rem'}}>Order #</label>
+                            <input
+                              className="admin-input"
+                              type="number"
+                              min="1"
+                              value={s.order||''}
+                              onChange={e=>updSkill(s.id,'order',parseInt(e.target.value)||1)}
+                              style={{fontSize:'.8rem',padding:'.35rem .5rem',textAlign:'center'}}
+                            />
+                          </div>
+                          <div>
+                            <label className="admin-label" style={{fontSize:'.6rem',marginBottom:'.2rem'}}>Category</label>
+                            <input
+                              className="admin-input"
+                              value={s.category||''}
+                              onChange={e=>updSkill(s.id,'category',e.target.value)}
+                              placeholder="e.g. CAD Tools"
+                              style={{fontSize:'.75rem',padding:'.35rem .5rem'}}
+                            />
+                          </div>
+                        </div>
+                        {/* Skill name */}
+                        <input
+                          className="admin-input"
+                          value={s.name}
+                          onChange={e=>updSkill(s.id,'name',e.target.value)}
+                          placeholder="Skill name"
+                          style={{fontSize:'.82rem',padding:'.4rem .65rem'}}
+                        />
+                        {/* Action buttons */}
+                        <div style={{display:'flex',gap:'.4rem'}}>
+                          <button className="admin-add-btn" style={{flex:1,justifyContent:'center',fontSize:'.7rem',padding:'.35rem'}} onClick={()=>pickSkillImg(s.id)}>↑ Image</button>
+                          {s.image&&<button className="admin-danger-btn" style={{fontSize:'.7rem',padding:'.35rem .6rem'}} onClick={()=>updSkill(s.id,'image',null)}>✕ Img</button>}
+                          <button className="admin-danger-btn" style={{fontSize:'.7rem',padding:'.35rem .6rem'}} onClick={()=>delSkill(s.id)}>Delete</button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ── PROJECTS ── */}
+            {tab==='projects'&&(
+              <div>
+                <div style={{marginBottom:'1.5rem'}}><button className="admin-add-btn" onClick={addProj}>+ Add Project</button></div>
+                {local.projects.map(p=>(
+                  <div className="admin-card-item" key={p.id}>
+                    <div className="admin-card-header">
+                      <span className="admin-card-title">{p.title}</span>
+                      <div className="admin-actions">
+                        <button className="admin-add-btn" style={{color:'#e88',borderColor:'rgba(238,136,136,.4)'}} onClick={()=>pickReport(p.id)}>↑ PDF/DOC</button>
+                        <button className="admin-add-btn" style={{color:'#8ea',borderColor:'rgba(136,234,160,.4)'}} onClick={()=>pickIges(p.id)}>↑ IGES/STEP</button>
+                        <button className="admin-danger-btn" onClick={()=>delProj(p.id)}>Delete</button>
+                      </div>
+                    </div>
+
+                    {/* ── Cover image — large clickable preview ── */}
+                    <div className="admin-field">
+                      <label className="admin-label">Cover Image</label>
+                      <div style={{display:'flex',alignItems:'flex-start',gap:'1rem',flexWrap:'wrap'}}>
+                        {/* Preview tile */}
+                        <div
+                          onClick={()=>pickProjImg(p.id)}
+                          title="Click to upload cover image"
+                          style={{
+                            width:160,height:100,flexShrink:0,
+                            background:'var(--grey-800)',border:'1px solid var(--grey-600)',
+                            borderRadius:3,overflow:'hidden',cursor:'pointer',position:'relative',
+                            display:'flex',alignItems:'center',justifyContent:'center'
+                          }}
+                        >
+                          {p.image
+                            ? <>
+                                <img src={p.image} alt="cover" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+                                {/* hover overlay */}
+                                <div style={{
+                                  position:'absolute',inset:0,background:'rgba(0,0,0,0)',
+                                  display:'flex',alignItems:'center',justifyContent:'center',
+                                  transition:'background .2s',fontSize:'.72rem',color:'var(--white)',
+                                  letterSpacing:'.07em',textTransform:'uppercase',opacity:0
+                                }}
+                                  onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,0,0,.5)';e.currentTarget.style.opacity=1;}}
+                                  onMouseLeave={e=>{e.currentTarget.style.background='rgba(0,0,0,0)';e.currentTarget.style.opacity=0;}}
+                                >↑ Change</div>
+                              </>
+                            : <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'.35rem',color:'var(--grey-600)'}}>
+                                <span style={{fontSize:'1.4rem'}}>⊕</span>
+                                <span style={{fontSize:'.62rem',letterSpacing:'.07em',textTransform:'uppercase'}}>Upload Image</span>
+                              </div>
+                          }
+                        </div>
+                        {/* Buttons beside preview */}
+                        <div style={{display:'flex',flexDirection:'column',gap:'.5rem',paddingTop:'.25rem'}}>
+                          <button className="admin-add-btn" onClick={()=>pickProjImg(p.id)}>↑ Upload Cover Image</button>
+                          {p.image&&(
+                            <button className="admin-danger-btn" style={{fontSize:'.72rem',padding:'.35rem .7rem'}}
+                              onClick={()=>updProj(p.id,'image',null)}>Remove Image</button>
+                          )}
+                          <p className="admin-hint" style={{maxWidth:200,marginTop:'.2rem'}}>
+                            Displays as the project thumbnail. JPG or PNG recommended.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Other file badges */}
+                    <div style={{display:'flex',flexWrap:'wrap',gap:'.5rem',marginBottom:'1rem',alignItems:'center'}}>
+                      {p.reportFile&&(
+                        <span className={`file-badge ${p.reportName?.toLowerCase().endsWith('.pdf')?'pdf':'doc'}`} style={{display:'inline-flex',alignItems:'center',gap:'.4rem'}}>
+                          ✓ {p.reportName||'Report'}
+                          <button onClick={()=>{updProj(p.id,'reportFile',null);updProj(p.id,'reportName','');}} style={{background:'none',border:'none',color:'#f88',cursor:'pointer',fontSize:'.8rem',lineHeight:1,padding:0}} title="Remove report">✕</button>
+                        </span>
+                      )}
+                      {p.igesFile&&(
+                        <span className="file-badge iges" style={{display:'inline-flex',alignItems:'center',gap:'.4rem'}}>
+                          ✓ {p.igesName||'IGES file'}
+                          <button onClick={()=>{updProj(p.id,'igesFile',null);updProj(p.id,'igesName','');}} style={{background:'none',border:'none',color:'#f88',cursor:'pointer',fontSize:'.8rem',lineHeight:1,padding:0}} title="Remove IGES">✕</button>
+                        </span>
+                      )}
+                      {p.igesUrl&&(
+                        <span className="file-badge iges" style={{display:'inline-flex',alignItems:'center',gap:'.4rem'}}>
+                          ✓ 3D URL linked
+                          <button onClick={()=>updProj(p.id,'igesUrl','')} style={{background:'none',border:'none',color:'#f88',cursor:'pointer',fontSize:'.8rem',lineHeight:1,padding:0}} title="Remove 3D URL">✕</button>
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="admin-field"><label className="admin-label">Title</label><input className="admin-input" value={p.title} onChange={e=>updProj(p.id,'title',e.target.value)}/></div>
+                    <div className="admin-field"><label className="admin-label">Description</label><textarea className="admin-textarea" style={{minHeight:70}} value={p.description} onChange={e=>updProj(p.id,'description',e.target.value)}/></div>
+                    <div className="admin-2col">
+                      <div className="admin-field">
+                        <label className="admin-label">Category</label>
+                        <input className="admin-input" value={p.filter} onChange={e=>updProj(p.id,'filter',e.target.value)} placeholder="e.g. CAD, FEA, CFD, Other"/>
+                      </div>
+                      <div className="admin-field"><label className="admin-label">Live Demo URL (optional)</label><input className="admin-input" value={p.liveUrl} onChange={e=>updProj(p.id,'liveUrl',e.target.value)}/></div>
+                      <div className="admin-field"><label className="admin-label">GitHub / Repo URL (optional)</label><input className="admin-input" value={p.githubUrl} onChange={e=>updProj(p.id,'githubUrl',e.target.value)}/></div>
+                    </div>
+                    <div className="admin-field">
+                      <label className="admin-label">Tech Stack</label>
+                      <StackTagEditor
+                        tags={p.stack}
+                        onChange={newStack=>updProj(p.id,'stack',newStack)}
+                      />
+                    </div>
+                    <div className="admin-field">
+                      <label className="admin-label">3D Model URL (for in-browser view)</label>
+                      <input className="admin-input" value={p.igesUrl||''} onChange={e=>updProj(p.id,'igesUrl',e.target.value)} placeholder="https://sketchfab.com/3d-models/... or Onshape share link"/>
+                      <p className="admin-hint" style={{marginTop:'.4rem'}}>
+                        <strong style={{color:'var(--grey-400)'}}>✓ Sketchfab</strong> — Upload to <a href="https://sketchfab.com" target="_blank" rel="noopener" style={{color:'var(--grey-400)'}}>sketchfab.com</a> (free), publish, paste the model page URL here.<br/>
+                        <strong style={{color:'var(--grey-400)'}}>✓ Onshape</strong> — Paste a public Onshape document share link.<br/>
+                        <strong style={{color:'var(--grey-400)'}}>Other services</strong> (3dviewer.net, GrabCAD) — Opens in a new tab.
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* ── EXPERIENCE ── */}
+            {tab==='experience'&&(
+              <div>
+                <div style={{marginBottom:'1.5rem'}}><button className="admin-add-btn" onClick={addExp}>+ Add Experience</button></div>
+                {local.experience.map(exp=>(
+                  <div className="admin-card-item" key={exp.id}>
+                    <div className="admin-card-header">
+                      <span className="admin-card-title">{exp.role} @ {exp.company}</span>
+                      <button className="admin-danger-btn" onClick={()=>delExp(exp.id)}>Delete</button>
+                    </div>
+                    <div className="admin-2col">
+                      <div className="admin-field"><label className="admin-label">Role / Position</label><input className="admin-input" value={exp.role} onChange={e=>updExp(exp.id,'role',e.target.value)}/></div>
+                      <div className="admin-field"><label className="admin-label">Company / Organisation</label><input className="admin-input" value={exp.company} onChange={e=>updExp(exp.id,'company',e.target.value)}/></div>
+                      <div className="admin-field"><label className="admin-label">From</label><input className="admin-input" value={exp.from} onChange={e=>updExp(exp.id,'from',e.target.value)} placeholder="Jun 2024"/></div>
+                      <div className="admin-field"><label className="admin-label">To</label><input className="admin-input" value={exp.to} onChange={e=>updExp(exp.id,'to',e.target.value)} placeholder="Aug 2024 / Present"/></div>
+                    </div>
+                    <div className="admin-field"><label className="admin-label">Responsibilities / Description</label><textarea className="admin-textarea" value={exp.responsibilities} onChange={e=>updExp(exp.id,'responsibilities',e.target.value)}/></div>
+                    <div className="admin-field">
+                      <label className="admin-label">Skills / Tools Used</label>
+                      <StackTagEditor
+                        tags={exp.skills}
+                        onChange={newTags=>updExp(exp.id,'skills',newTags)}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* ── EDUCATION ── */}
+            {tab==='education'&&(
+              <div>
+                <div style={{marginBottom:'1.5rem',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+                  <p className="admin-hint">Add Schooling, Undergraduate, Postgraduate entries.</p>
+                  <button className="admin-add-btn" onClick={addEdu}>+ Add Entry</button>
+                </div>
+                {local.education.map(edu=>(
+                  <div className="admin-card-item" key={edu.id}>
+                    <div className="admin-card-header">
+                      <span className="admin-card-title">{edu.type} — {edu.degree.slice(0,36)}{edu.degree.length>36?'…':''}</span>
+                      <button className="admin-danger-btn" onClick={()=>delEdu(edu.id)}>Delete</button>
+                    </div>
+                    <div className="admin-2col">
+                      <div className="admin-field"><label className="admin-label">Type</label><select className="admin-select" value={edu.type} onChange={e=>updEdu(edu.id,'type',e.target.value)}><option>Schooling</option><option>Undergraduate</option><option>Postgraduate</option><option>Other</option></select></div>
+                      <div className="admin-field"><label className="admin-label">Honors (leave blank if none)</label><input className="admin-input" value={edu.honors} onChange={e=>updEdu(edu.id,'honors',e.target.value)} placeholder="Honors"/></div>
+                    </div>
+                    <div className="admin-field"><label className="admin-label">Degree / Qualification</label><input className="admin-input" value={edu.degree} onChange={e=>updEdu(edu.id,'degree',e.target.value)}/></div>
+                    <div className="admin-field"><label className="admin-label">Institution</label><input className="admin-input" value={edu.college} onChange={e=>updEdu(edu.id,'college',e.target.value)}/></div>
+                    <div className="admin-2col">
+                      <div className="admin-field"><label className="admin-label">From</label><input className="admin-input" value={edu.from} onChange={e=>updEdu(edu.id,'from',e.target.value)}/></div>
+                      <div className="admin-field"><label className="admin-label">To</label><input className="admin-input" value={edu.to} onChange={e=>updEdu(edu.id,'to',e.target.value)}/></div>
+                    </div>
+                    <div className="admin-field"><label className="admin-label">Achievements (one per line)</label><textarea className="admin-textarea" value={edu.achievements.join('\n')} onChange={e=>updEdu(edu.id,'achievements',e.target.value.split('\n').filter(Boolean))}/></div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* ── CERTIFICATIONS — cover image + PDF upload ── */}
+            {tab==='certifications'&&(
+              <div>
+                <div style={{marginBottom:'1.5rem',display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:'.5rem'}}>
+                  <p className="admin-hint">Upload a cover image (displayed as card thumbnail) and/or a PDF for each certification.</p>
+                  <button className="admin-add-btn" onClick={addCert}>+ Add Certification</button>
+                </div>
+                {local.certifications.map(c=>(
+                  <div className="admin-card-item" key={c.id}>
+                    <div className="admin-card-header">
+                      <span className="admin-card-title">{c.name}</span>
+                      <button className="admin-danger-btn" onClick={()=>delCert(c.id)}>Delete</button>
+                    </div>
+
+                    {/* ── Cover Image upload with live preview ── */}
+                    <div className="admin-field">
+                      <label className="admin-label">Cover Image</label>
+                      <div style={{display:'flex',alignItems:'flex-start',gap:'1rem',flexWrap:'wrap'}}>
+                        {/* Preview tile — click to upload */}
+                        <div
+                          onClick={()=>pickCertImg(c.id)}
+                          title="Click to upload cover image"
+                          style={{
+                            width:160,height:100,flexShrink:0,
+                            background:'var(--grey-800)',border:'1px solid var(--grey-600)',
+                            borderRadius:3,overflow:'hidden',cursor:'pointer',position:'relative',
+                            display:'flex',alignItems:'center',justifyContent:'center'
+                          }}
+                        >
+                          {c.coverImage
+                            ? <>
+                                <img src={c.coverImage} alt="cover" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/>
+                                <div style={{
+                                  position:'absolute',inset:0,background:'rgba(0,0,0,0)',
+                                  display:'flex',alignItems:'center',justifyContent:'center',
+                                  fontSize:'.72rem',color:'var(--white)',letterSpacing:'.07em',
+                                  textTransform:'uppercase',opacity:0,transition:'all .2s'
+                                }}
+                                  onMouseEnter={e=>{e.currentTarget.style.background='rgba(0,0,0,.5)';e.currentTarget.style.opacity=1;}}
+                                  onMouseLeave={e=>{e.currentTarget.style.background='rgba(0,0,0,0)';e.currentTarget.style.opacity=0;}}
+                                >↑ Change</div>
+                              </>
+                            : <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'.35rem',color:'var(--grey-600)'}}>
+                                <span style={{fontSize:'1.4rem'}}>⊕</span>
+                                <span style={{fontSize:'.62rem',letterSpacing:'.07em',textTransform:'uppercase'}}>Upload Image</span>
+                              </div>
+                          }
+                        </div>
+                        {/* Buttons beside preview */}
+                        <div style={{display:'flex',flexDirection:'column',gap:'.5rem',paddingTop:'.25rem'}}>
+                          <button className="admin-add-btn" onClick={()=>pickCertImg(c.id)}>↑ Upload Cover Image</button>
+                          {c.coverImage&&(
+                            <button className="admin-danger-btn" style={{fontSize:'.72rem',padding:'.35rem .7rem'}}
+                              onClick={()=>updCert(c.id,'coverImage',null)}>Remove Image</button>
+                          )}
+                          <p className="admin-hint" style={{maxWidth:200,marginTop:'.2rem'}}>
+                            Shown as the card thumbnail. JPG or PNG recommended.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* ── PDF upload ── */}
+                    <div className="admin-field">
+                      <label className="admin-label">Certificate PDF (view-only)</label>
+                      <div style={{display:'flex',alignItems:'center',gap:'1rem',flexWrap:'wrap'}}>
+                        <button className="admin-add-btn" style={{color:'#e88',borderColor:'rgba(238,136,136,.4)'}} onClick={()=>pickCertPdf(c.id)}>↑ Upload PDF</button>
+                        {c.pdfFile&&(
+                          <>
+                            <span style={{fontSize:'.78rem',color:'var(--grey-400)'}}>{c.pdfName} ✓</span>
+                            <button className="admin-danger-btn" style={{fontSize:'.7rem',padding:'.35rem .65rem'}}
+                              onClick={()=>{updCert(c.id,'pdfFile',null);updCert(c.id,'pdfName','');}}>Remove PDF</button>
+                          </>
+                        )}
+                      </div>
+                      {!c.pdfFile&&<p className="admin-hint" style={{marginTop:'.4rem'}}>Optional. When uploaded, clicking the card opens the certificate PDF viewer.</p>}
+                    </div>
+
+                    {/* ── Text fields ── */}
+                    <div className="admin-2col">
+                      <div className="admin-field"><label className="admin-label">Certification Name</label><input className="admin-input" value={c.name} onChange={e=>updCert(c.id,'name',e.target.value)}/></div>
+                      <div className="admin-field"><label className="admin-label">Issuer / Organisation</label><input className="admin-input" value={c.issuer} onChange={e=>updCert(c.id,'issuer',e.target.value)}/></div>
+                      <div className="admin-field"><label className="admin-label">Year</label><input className="admin-input" value={c.date} onChange={e=>updCert(c.id,'date',e.target.value)}/></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* ── DATABASE / FIREBASE TAB ── */}
+            {tab==='database'&&(
+              <div className="sb-setup">
+                <div className="sb-setup-title">Database — Firebase</div>
+                <div className="sb-setup-sub">
+                  Your portfolio data is stored in <strong style={{color:'var(--grey-200)'}}>Firebase Firestore</strong> and automatically synced to all browsers and devices. No setup needed.
+                </div>
+                <div className={`sb-status-bar ${syncStatus==='synced'?'ok':syncStatus==='error'?'err':'info'}`}>
+                  <span className={`sync-dot ${syncStatus}`}/>
+                  {syncStatus==='synced' && '✓ Connected to Firebase — changes sync instantly to all visitors.'}
+                  {syncStatus==='syncing'&& 'Syncing with Firebase…'}
+                  {syncStatus==='error'  && '✗ Sync failed — check your internet connection and try saving again.'}
+                  {syncStatus==='local'  && 'Running locally — no internet connection detected.'}
+                </div>
+                <div style={{padding:'1rem',background:'rgba(255,255,255,.03)',border:'1px solid var(--grey-800)',borderRadius:2,marginTop:'1rem'}}>
+                  <div style={{fontSize:'.75rem',fontWeight:500,color:'var(--grey-400)',marginBottom:'.75rem',letterSpacing:'.08em',textTransform:'uppercase'}}>Firebase Project Details</div>
+                  <div style={{fontSize:'.8rem',color:'var(--grey-600)',lineHeight:2}}>
+                    <div>Project: <span style={{color:'var(--grey-200)'}}>siva-portfolio-77d51</span></div>
+                    <div>Database: <span style={{color:'var(--grey-200)'}}>Firestore (Free plan)</span></div>
+                    <div>Collection: <span style={{color:'var(--grey-200)'}}>portfolio/main</span></div>
+                  </div>
+                </div>
+                <div style={{marginTop:'1.25rem',padding:'1rem',background:'rgba(255,255,255,.03)',border:'1px solid var(--grey-800)',borderRadius:2}}>
+                  <div style={{fontSize:'.75rem',fontWeight:500,color:'var(--grey-400)',marginBottom:'.5rem',letterSpacing:'.08em',textTransform:'uppercase'}}>How it works</div>
+                  <div style={{fontSize:'.8rem',color:'var(--grey-600)',lineHeight:1.9}}>
+                    1. Make changes in any tab of this admin panel.<br/>
+                    2. Click <strong style={{color:'var(--grey-400)'}}>Save All Changes</strong> at the bottom.<br/>
+                    3. Changes are instantly live for anyone viewing your portfolio URL.<br/>
+                    4. Works in Chrome, Edge, Firefox, Safari — any browser.
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div style={{display:'flex',justifyContent:'flex-end',gap:'1rem',marginTop:'2rem',borderTop:'1px solid var(--grey-600)',paddingTop:'1.5rem'}}>
+              <button className="admin-danger-btn" onClick={handleClose}>Discard & Close</button>
+              <button className="admin-save-btn" onClick={save}>Save All Changes</button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ── ROOT APP — Firebase ── */
+function App(){
+  const[data,setData]       = useState(null);
+  const[adminOpen,setAdminOpen] = useState(false);
+  const[syncStatus,setSyncStatus] = useState('syncing');
+
+  /* ── On mount: load from Firestore ── */
+  useEffect(()=>{
+    (async()=>{
+      setSyncStatus('syncing');
+      const remote = await loadDataRemoteFull();
+      if(remote){
+        setData(remote);
+        saveDataLocal(remote);
+        setSyncStatus('synced');
+      } else {
+        setData(loadDataLocal());
+        setSyncStatus('local');
+      }
+    })();
+  },[]);
+
+  /* ── Save handler — writes to Firestore ── */
+  const handleSave = useCallback(async nd=>{
+    setData(nd);
+    saveDataLocal(nd);
+    setSyncStatus('syncing');
+    const ok = await saveDataRemote(nd);
+    setSyncStatus(ok?'synced':'error');
+    showToast(ok?'Saved to cloud ✓':'Save failed — check connection');
+  },[]);
+
+  /* ── Loading screen ── */
+  if(data===null){
+    return(
+      <div className="app-loading">
+        <div className="app-loading-logo">S.</div>
+        <div className="app-loading-bar"/>
+        <div className="app-loading-text">Loading portfolio…</div>
+      </div>
+    );
+  }
+
+  return(<>
+    <ScrollProgress/>
+    <Navbar onAdminClick={()=>setAdminOpen(true)} data={data}/>
+    <main>
+      <Hero data={data}/>
+      <About data={data}/>
+      <Skills data={data}/>
+      <Projects data={data}/>
+      <Experience data={data}/>
+      <Education data={data}/>
+      <Certifications data={data}/>
+      <Contact data={data}/>
+    </main>
+    <Footer data={data}/>
+    {adminOpen&&(
+      <AdminPanel
+        data={data}
+        onSave={handleSave}
+        onClose={()=>setAdminOpen(false)}
+        syncStatus={syncStatus}
+      />
+    )}
+  </>);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
